@@ -44,3 +44,58 @@ pub fn bad_sha256_file(name: &str) -> String {
 pub fn bad_state(why: &str) -> String {
     format!("cli\\installed.json no se entiende ({why}): no se toca nada")
 }
+
+pub const USE_SELF_UNINSTALL: &str = "para quitar fexarium usa fexarium self uninstall";
+pub const NOT_SELF_INSTALLED: &str =
+    "fexarium no está instalado con self install: no hay nada que quitar";
+
+pub fn not_installed(id: &str) -> String {
+    format!("{id} no está instalada")
+}
+
+pub fn already_installed(id: &str, version: &str) -> String {
+    format!("ya está instalada ({version}); usa fexarium update {id}")
+}
+
+pub fn windows_too_old(id: &str, needed: u32, have: u32) -> String {
+    format!("{id} necesita Windows con la compilación {needed} o posterior (esta es la {have})")
+}
+
+pub fn command_taken(command: &str, owner: &str) -> String {
+    format!("la orden «{command}» ya es de {owner}")
+}
+
+pub fn shortcut_taken(name: &str, owner: &str) -> String {
+    format!("el acceso «{name}» ya es de {owner}")
+}
+
+pub fn foreign_file(file: &str) -> String {
+    format!("{file} no es de ninguna app instalada: no lo toco")
+}
+
+pub fn not_newer(id: &str, version: &str) -> String {
+    format!("{id} ya está al día ({version})")
+}
+
+pub fn nothing_to_go_back_to(id: &str) -> String {
+    format!("{id} no tiene una versión anterior a la que volver")
+}
+
+pub fn previous_is_damaged(id: &str, version: &str) -> String {
+    format!("la carpeta de {id} {version} no tiene su fexarium.json correcto: no se vuelve atrás")
+}
+
+pub fn not_the_cli_package(id: &str) -> String {
+    format!("este paquete es de {id}, no de fexarium")
+}
+
+pub fn other_cli_version(version: &str) -> String {
+    format!("ya está instalado fexarium {version}; usa fexarium update fexarium")
+}
+
+pub fn apps_still_installed(apps: &[&str]) -> String {
+    format!(
+        "quedan apps instaladas ({}): desinstálalas o repite con --all",
+        apps.join(", ")
+    )
+}

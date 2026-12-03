@@ -41,6 +41,48 @@ pub struct InstalledCommand {
     pub kind: Subsystem,
 }
 
+impl InstalledApp {
+    /// An app just installed. The kind of each command is read from its program later.
+    pub fn new(manifest: &Manifest, from_catalog: bool, now_unix: u64) -> Self {
+        Self {
+            id: manifest.id.clone(),
+            repository: manifest.repository.clone(),
+            from_catalog,
+            version: manifest.version,
+            previous: None,
+            installed_at_unix: now_unix,
+            commands: commands_of(manifest, &[]),
+            manifest: manifest.clone(),
+        }
+    }
+
+    /// The app with another version active; the one it had becomes the previous.
+    pub fn moved_to(&self, manifest: &Manifest) -> Self {
+        Self {
+            version: manifest.version,
+            previous: Some(self.version),
+            commands: commands_of(manifest, &self.commands),
+            manifest: manifest.clone(),
+            ..self.clone()
+        }
+    }
+}
+
+/// The commands of a manifest, with the kinds already known.
+fn commands_of(manifest: &Manifest, known: &[InstalledCommand]) -> Vec<InstalledCommand> {
+    manifest
+        .commands
+        .iter()
+        .map(|c| InstalledCommand {
+            name: c.name.clone(),
+            kind: known
+                .iter()
+                .find(|k| k.name == c.name)
+                .map_or_else(Subsystem::default, |k| k.kind),
+        })
+        .collect()
+}
+
 impl Default for State {
     fn default() -> Self {
         Self {

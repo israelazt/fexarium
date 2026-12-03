@@ -10,6 +10,7 @@ pub mod layout;
 pub mod log;
 pub mod manifest;
 pub mod names;
+pub mod plan;
 pub mod ports;
 pub mod release;
 pub mod shim;
