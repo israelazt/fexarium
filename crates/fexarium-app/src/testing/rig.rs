@@ -1,8 +1,10 @@
 //! The services built on the fakes, with a machine that has had `self install`.
 
+use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use fexarium_domain::layout::{Layout, Places};
+use fexarium_domain::ports::ShortcutSpec;
 use fexarium_domain::release::urls;
 use fexarium_domain::user_path::PathValue;
 
@@ -76,5 +78,27 @@ impl Rig {
 
     pub fn layout(&self) -> &fexarium_domain::layout::Layout {
         &self.services.layout
+    }
+}
+
+/// Everything an order that fails must leave as it was.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Snapshot {
+    pub tree: BTreeMap<PathBuf, Node>,
+    pub shortcuts: BTreeMap<PathBuf, ShortcutSpec>,
+    pub path: Option<PathValue>,
+}
+
+impl Rig {
+    /// The machine without the cached catalog, which any order may write.
+    pub fn snapshot(&self) -> Snapshot {
+        let world = self.world.borrow();
+        let mut tree = world.tree.clone();
+        tree.remove(&self.services.layout.catalog_cache());
+        Snapshot {
+            tree,
+            shortcuts: world.shortcuts.clone(),
+            path: world.path.clone(),
+        }
     }
 }

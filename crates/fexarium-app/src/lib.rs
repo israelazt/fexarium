@@ -4,10 +4,13 @@
 
 #![forbid(unsafe_code)]
 
+pub mod apply;
 pub mod command;
+pub mod install;
 pub mod outcome;
 pub mod resolve;
 pub mod services;
+pub mod stage;
 #[cfg(test)]
 mod testing;
 

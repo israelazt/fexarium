@@ -16,4 +16,4 @@ pub use publish::Fixture;
 pub use rig::Rig;
 pub use system::{FakeClock, FakeMachine, FakeNotices, FakePrograms, FakeUserPath};
 pub use web::{fake_sha_hex, FakeWeb};
-pub use world::Shared;
+pub use world::{Node, Shared};

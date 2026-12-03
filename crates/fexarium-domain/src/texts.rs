@@ -157,3 +157,68 @@ pub fn web_answered(repository: &str, code: u16) -> String {
 pub fn manifest_disagrees(field: &str, value: &str) -> String {
     format!("el fexarium.json publicado no es de esta versión: {field} dice «{value}»")
 }
+
+pub const ZIP_WITHOUT_MANIFEST: &str = "el zip no trae fexarium.json";
+pub const ZIP_MANIFEST_DIFFERS: &str = "el fexarium.json del zip no es el de la etiqueta";
+pub const PATH_ENTRY_NOT_FOUND: &str = "no encontré nuestra entrada en el PATH: no toco nada";
+pub const PATH_NOT_WRITTEN: &str = "el PATH no quedó como se escribió";
+pub const ELEVATED: &str =
+    "no uses fexarium como administrador: todo va en tu perfil; abre una terminal normal";
+pub const NOT_ON_PATH: &str =
+    "la carpeta de órdenes no está en tu PATH: ejecuta fexarium self install";
+
+pub fn undone(failed: &str) -> String {
+    format!("{failed}. Se deshizo lo hecho: todo queda como estaba")
+}
+
+pub fn half_undone(failed: &str, left: &str) -> String {
+    format!("{failed}. No pude deshacer todo ({left}): ejecuta fexarium doctor")
+}
+
+pub fn folder_not_registered(folder: &str) -> String {
+    format!("ya existe {folder} y no está registrada: bórrala y repite")
+}
+
+pub fn changed_outside(what: &str) -> String {
+    format!("{what} cambió fuera de fexarium: lo dejo como está")
+}
+
+pub fn removed_later(folder: &str, why: &str) -> String {
+    format!("no pude borrar {folder} ({why}); lo intento en la siguiente orden")
+}
+
+pub fn not_recycled(folder: &str, why: &str) -> String {
+    format!("no pude mandar {folder} a la Papelera ({why}): sigue ahí")
+}
+
+pub fn wrong_sha256(name: &str) -> String {
+    format!("el sha256 de {name} no coincide con el publicado: no se instala")
+}
+
+pub fn not_a_program(path: &str) -> String {
+    format!("{path} no es un programa de Windows")
+}
+
+pub fn missing_in_zip(path: &str) -> String {
+    format!("el zip no trae {path}")
+}
+
+pub fn check_failed(code: i32, line: &str, wanted: &str) -> String {
+    format!("la comprobación falló (código {code}, escribió «{line}», se esperaba «{wanted}»)")
+}
+
+pub fn not_of_the_family(repository: &str) -> String {
+    format!("{repository} no es de la familia Fexarium; si confías en ese repo, repite con --yes")
+}
+
+pub fn installed(name: &str, version: &str) -> String {
+    format!("{name} {version} instalada")
+}
+
+pub fn new_command(command: &str) -> String {
+    format!("Orden: {command}")
+}
+
+pub fn new_shortcut(name: &str) -> String {
+    format!(r"Menú Inicio: Fexarium\{name}")
+}
