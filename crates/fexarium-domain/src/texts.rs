@@ -359,3 +359,13 @@ pub const NOT_ANNOUNCED: &str =
 pub fn registry_failed(what: &str, key: &str, value: &str, code: u32) -> String {
     format!("no pude {what} el valor {value} de HKCU o HKLM, clave {key} (error {code})")
 }
+
+pub const NO_OS_BUILD: &str = "no pude saber la compilación de Windows";
+
+pub fn system_failed(what: &str, why: &str) -> String {
+    format!("no pude {what}: {why}")
+}
+
+pub fn check_too_long(seconds: u64) -> String {
+    format!("el check no respondió en {seconds} s")
+}

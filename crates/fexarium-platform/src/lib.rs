@@ -12,7 +12,11 @@ mod handle;
 mod links;
 mod log_console;
 #[cfg(windows)]
+mod machine;
+#[cfg(windows)]
 mod paths;
+#[cfg(windows)]
+mod programs;
 #[cfg(windows)]
 mod registry;
 #[cfg(all(windows, test))]
@@ -32,6 +36,10 @@ pub use files::LocalFiles;
 #[cfg(windows)]
 pub use links::WindowsLinks;
 pub use log_console::install_stderr_log;
+#[cfg(windows)]
+pub use machine::WindowsMachine;
+#[cfg(windows)]
+pub use programs::WindowsPrograms;
 #[cfg(windows)]
 pub use user_path::RegistryUserPath;
 #[cfg(windows)]
