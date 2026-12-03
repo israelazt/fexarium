@@ -16,4 +16,5 @@ pub mod shim;
 pub mod state;
 pub mod target;
 pub mod texts;
+pub mod user_path;
 pub mod version;
