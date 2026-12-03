@@ -36,12 +36,12 @@ impl Catalog {
         for (index, app) in self.apps.iter().enumerate() {
             let repeated = self.apps[..index].iter().any(|a| a.id == app.id);
             if !names::is_valid_id(&app.id) || repeated {
-                return Err(texts::bad_catalog(&format!("id «{}»", app.id)));
+                return Err(texts::bad_catalog(&texts::quoted_field("id", &app.id)));
             }
             if !names::is_valid_repository(&app.repository) {
-                return Err(texts::bad_catalog(&format!(
-                    "repository «{}»",
-                    app.repository
+                return Err(texts::bad_catalog(&texts::quoted_field(
+                    "repository",
+                    &app.repository,
                 )));
             }
         }

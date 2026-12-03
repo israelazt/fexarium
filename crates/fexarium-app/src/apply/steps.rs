@@ -163,7 +163,7 @@ impl Applier<'_> {
         journal: &mut Vec<Undo>,
     ) -> Result<(), String> {
         let files = &self.services.ports.files;
-        let name = exe.file_name().ok_or("sin nombre")?;
+        let name = exe.file_name().ok_or(texts::NO_NAME)?;
         let to = folder.join(name);
         journal.push(Undo::Rename {
             from: exe.to_path_buf(),
@@ -215,7 +215,7 @@ impl Applier<'_> {
         };
         if !target.starts_with(self.services.layout.app_dir(id)) {
             self.services
-                .warn(&texts::changed_outside(&format!("el acceso «{name}»")));
+                .warn(&texts::changed_outside(&texts::the_shortcut(name)));
             return Ok(());
         }
         journal.push(Undo::Shortcut {

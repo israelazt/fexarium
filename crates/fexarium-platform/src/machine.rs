@@ -51,9 +51,7 @@ impl Machine for WindowsMachine {
     }
 
     fn is_elevated(&self) -> Result<bool, String> {
-        elevation().map_err(|e| {
-            texts::system_failed("saber si hay permisos de administrador", &e.to_string())
-        })
+        elevation().map_err(|e| texts::system_failed(texts::verb::ASK_ELEVATION, &e.to_string()))
     }
 }
 

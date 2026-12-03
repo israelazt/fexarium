@@ -23,7 +23,7 @@ pub struct Text {
 pub fn read_text(hive: HKEY, subkey: &str, value: &str) -> Result<Option<Text>, String> {
     let (key, name) = (wide(subkey), wide(value));
     let flags = RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ | RRF_NOEXPAND;
-    let failed = |code: u32| texts::registry_failed("leer", subkey, value, code);
+    let failed = |code: u32| texts::registry_failed(texts::verb::READ, subkey, value, code);
     let mut size = 0u32;
     loop {
         let mut units = vec![0u16; size as usize / 2 + 1];

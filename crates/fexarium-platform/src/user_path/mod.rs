@@ -90,7 +90,7 @@ impl RegistryUserPath {
         if status == ERROR_SUCCESS {
             Ok(Key(key))
         } else {
-            Err(self.failed("abrir", status.0))
+            Err(self.failed(texts::verb::OPEN, status.0))
         }
     }
 }
@@ -121,7 +121,7 @@ impl UserPath for RegistryUserPath {
         if status == ERROR_SUCCESS {
             Ok(())
         } else {
-            Err(self.failed("escribir", status.0))
+            Err(self.failed(texts::verb::WRITE, status.0))
         }
     }
 

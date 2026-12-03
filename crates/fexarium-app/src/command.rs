@@ -53,25 +53,7 @@ pub enum Command {
     Help,
 }
 
-pub const HELP: &str = "Fexarium: instala y actualiza las apps de la familia Fexarium
-
-Uso:
-  fexarium install <app>[@<versión>] [--yes] [--dry-run]   Instala una app
-  fexarium uninstall <app> [--purge] [--close] [--dry-run] La quita; --purge manda sus datos a la Papelera
-  fexarium update [<app>] [--check] [--close] [--dry-run]  Pone al día una app, o todas
-  fexarium rollback <app> [--close]                        Vuelve a la versión anterior
-  fexarium list [--json]                                   Lo instalado
-  fexarium search [<texto>] [--json]                       Busca en el catálogo
-  fexarium info <app> [--json]                             Qué es una app
-  fexarium doctor [--fix] [--json]                         Revisa lo instalado
-  fexarium self install                                    Instala fexarium (lo hace install.ps1)
-  fexarium self uninstall [--all] [--purge] [--close]      Quita fexarium
-  fexarium --version                                       Escribe la versión
-  fexarium help                                            Esta ayuda
-
-<app> es un nombre del catálogo (spectrifex) u owner/repo.
---close pide cerrar la app si está abierta; --yes acepta un repo que no es de la familia.
-";
+pub use fexarium_domain::texts::HELP;
 
 /// The line the install contract checks (`check` in `fexarium.json`).
 pub fn version_line() -> String {

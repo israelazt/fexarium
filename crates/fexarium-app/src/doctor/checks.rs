@@ -86,7 +86,7 @@ impl Services {
                 Some(target) if target == wanted => {}
                 // One that leads somewhere else was changed by hand: it is not ours.
                 Some(target) if !target.starts_with(self.layout.app_dir(&app.id)) => {
-                    let what = texts::changed_outside(&format!("el acceso «{}»", shortcut.name));
+                    let what = texts::changed_outside(&texts::the_shortcut(&shortcut.name));
                     found.push(finding(what, None));
                 }
                 _ => found.push(finding(texts::shortcut_wrong(&shortcut.name), Some(fix))),

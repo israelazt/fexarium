@@ -45,7 +45,7 @@ fn main_windows(pids: &[u32]) -> Result<Vec<HWND>, String> {
     let pointer = LPARAM(std::ptr::from_mut(&mut search) as isize);
     // SAFETY: `collect` matches the signature and `search` outlives the call.
     unsafe { EnumWindows(Some(collect), pointer) }
-        .map_err(|e| texts::system_failed("buscar ventanas", &e.to_string()))?;
+        .map_err(|e| texts::system_failed(texts::verb::FIND_WINDOWS, &e.to_string()))?;
     Ok(search.windows)
 }
 

@@ -21,7 +21,10 @@ pub fn long_form(path: &Path) -> PathBuf {
 /// The real folder of the running program, even when it was started through a junction.
 pub fn own_dir() -> Result<PathBuf, String> {
     let exe = std::env::current_exe().map_err(|e| {
-        fexarium_domain::texts::system_failed("saber qué programa soy", &e.to_string())
+        fexarium_domain::texts::system_failed(
+            fexarium_domain::texts::verb::ASK_OWN_PROGRAM,
+            &e.to_string(),
+        )
     })?;
     let real = long_form(&exe);
     Ok(real.parent().unwrap_or(&real).to_path_buf())

@@ -30,7 +30,7 @@ impl Drop for ShellText {
 }
 
 fn known(folder: &GUID, name: &str) -> Result<PathBuf, String> {
-    let failed = |why: String| texts::system_failed(&format!("hallar la carpeta {name}"), &why);
+    let failed = |why: String| texts::system_failed(&texts::find_folder(name), &why);
     // SAFETY: the identifier is a constant of the shell; the string returned is owned.
     let found = unsafe { SHGetKnownFolderPath(folder, KF_FLAG_DEFAULT, None) }
         .map(ShellText)
@@ -51,8 +51,9 @@ pub fn real_places() -> Result<Places, String> {
 
 /// Everything inside `dir`, which is created.
 pub fn sandbox_places(dir: &Path) -> Result<Places, String> {
-    let failed =
-        |e: std::io::Error| texts::io_failed("crear", &dir.to_string_lossy(), &e.to_string());
+    let failed = |e: std::io::Error| {
+        texts::io_failed(texts::verb::CREATE, &dir.to_string_lossy(), &e.to_string())
+    };
     fs::create_dir_all(dir).map_err(failed)?;
     let dir = long_form(&std::path::absolute(dir).map_err(failed)?);
     Ok(Places {

@@ -2,6 +2,7 @@
 //! contract with the scripts that read them.
 
 use fexarium_domain::plan::{Change, Plan};
+use fexarium_domain::texts;
 use serde::{Serialize, Serializer};
 use serde_json::{json, Value};
 
@@ -91,15 +92,11 @@ impl Outcome {
             Self::Done { lines } => lines.join("\n"),
             Self::NothingToDo(message) => message.clone(),
             Self::Planned(plan) => planned_text(plan),
-            Self::Installed(rows) => rows_text(rows, "No hay apps instaladas", app_line),
-            Self::Found(rows) => rows_text(
-                rows,
-                "Ninguna app del catálogo coincide (una app nueva tarda hasta 1 h en aparecer)",
-                catalog_line,
-            ),
+            Self::Installed(rows) => rows_text(rows, texts::NOTHING_INSTALLED, app_line),
+            Self::Found(rows) => rows_text(rows, texts::NOTHING_FOUND, catalog_line),
             Self::Info(info) => info_text(info),
-            Self::Health(findings) => rows_text(findings, "Todo está en orden", finding_line),
-            Self::Updates(rows) => rows_text(rows, "No hay apps instaladas", update_line),
+            Self::Health(findings) => rows_text(findings, texts::ALL_IN_ORDER, finding_line),
+            Self::Updates(rows) => rows_text(rows, texts::NOTHING_INSTALLED, update_line),
         }
     }
 
@@ -135,17 +132,17 @@ fn rows_text<T>(rows: &[T], empty: &str, line: fn(&T) -> String) -> String {
 
 fn planned_text(plan: &Plan) -> String {
     if plan.changes.is_empty() {
-        return "No haría ningún cambio".to_string();
+        return texts::NO_CHANGES.to_string();
     }
     let changes: Vec<String> = plan.describe().iter().map(|c| format!("  {c}")).collect();
-    format!("Se haría (no se ha cambiado nada):\n{}", changes.join("\n"))
+    texts::would_do(&changes.join("\n"))
 }
 
 fn app_line(row: &AppRow) -> String {
     let previous = row
         .previous
         .as_ref()
-        .map_or_else(String::new, |p| format!(" (anterior {p})"));
+        .map_or_else(String::new, |p| texts::previous_note(p));
     format!("{}  {}{previous}  {}", row.id, row.version, row.repository)
 }
 
@@ -153,15 +150,15 @@ fn catalog_line(row: &CatalogRow) -> String {
     let installed = row
         .installed
         .as_ref()
-        .map_or_else(String::new, |v| format!(" [instalada {v}]"));
+        .map_or_else(String::new, |v| texts::installed_note(v));
     format!("{}  {}{installed}", row.id, row.description)
 }
 
 fn finding_line(finding: &Finding) -> String {
     let state = match (finding.fixed, &finding.fix) {
-        (true, _) => "arreglado",
-        (false, Some(_)) => "se arregla con --fix",
-        (false, None) => "hay que mirarlo a mano",
+        (true, _) => texts::FIXED,
+        (false, Some(_)) => texts::FIXABLE,
+        (false, None) => texts::BY_HAND,
     };
     format!("{} ({state})", finding.what)
 }
@@ -170,32 +167,37 @@ fn update_line(row: &UpdateRow) -> String {
     if row.newer {
         format!("{}  {} → {}", row.id, row.installed, row.latest)
     } else {
-        format!("{}  {} (al día)", row.id, row.installed)
+        texts::up_to_date(&row.id, &row.installed)
     }
 }
 
 fn info_text(info: &InfoView) -> String {
     let state = if info.installed {
-        "instalada"
+        texts::IS_INSTALLED
     } else {
-        "sin instalar"
+        texts::IS_NOT_INSTALLED
     };
     let list = |items: &[String]| {
         if items.is_empty() {
-            "ninguna".to_string()
+            texts::NONE_OF_THEM.to_string()
         } else {
             items.join(", ")
         }
     };
     format!(
-        "{} {} ({state})\n{}\nRepositorio: {}\nLicencia: {}\nÓrdenes: {}\nAccesos: {}\nDatos: {}",
+        "{} {} ({state})\n{}\n{}: {}\n{}: {}\n{}: {}\n{}: {}\n{}: {}",
         info.name,
         info.version,
         info.description,
+        texts::REPOSITORY,
         info.repository,
+        texts::LICENSE,
         info.license,
+        texts::COMMANDS,
         list(&info.commands),
+        texts::SHORTCUTS,
         list(&info.shortcuts),
+        texts::DATA,
         list(&info.data_dirs),
     )
 }
