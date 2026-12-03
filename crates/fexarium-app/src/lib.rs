@@ -12,6 +12,7 @@ pub mod open_apps;
 pub mod outcome;
 pub mod queries;
 pub mod resolve;
+mod run;
 pub mod self_install;
 pub mod services;
 pub mod stage;

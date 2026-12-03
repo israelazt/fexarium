@@ -2,21 +2,62 @@
 //! application and prints what it returns. The decisions are not here.
 //! See `ARCHITECTURE.md`.
 
-use fexarium_app::{version_line, Command, HELP};
+#[cfg_attr(windows, path = "os/windows.rs")]
+#[cfg_attr(not(windows), path = "os/other.rs")]
+mod os;
+
+use std::path::PathBuf;
+
+use fexarium_app::Command;
+
+/// The variable that keeps every order inside a folder of tests (decision D11).
+const SANDBOX: &str = "FEXARIUM_SANDBOX";
 
 fn main() {
-    fexarium_platform::install_stderr_log();
     let args: Vec<String> = std::env::args().skip(1).collect();
     match Command::parse(&args) {
-        Ok(Command::Help) => println!("{HELP}"),
-        Ok(Command::Version) => println!("{}", version_line()),
-        Ok(_) => {
-            fexarium_domain::log_error!("esta orden todavía no está conectada");
-            std::process::exit(1);
+        Ok(command) => std::process::exit(carry_out(&command)),
+        Err(error) => {
+            eprintln!("{error}");
+            std::process::exit(2);
+        }
+    }
+}
+
+/// Prints what the order returns; the code to leave with.
+fn carry_out(command: &Command) -> i32 {
+    if let Some(answer) = command.fixed_answer() {
+        println!("{answer}");
+        return 0;
+    }
+    let sandbox = std::env::var_os(SANDBOX)
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from);
+    if let Some(folder) = &sandbox {
+        eprintln!(
+            "{}",
+            fexarium_domain::texts::in_sandbox(&folder.display().to_string())
+        );
+    }
+    let services = match os::services(sandbox.as_deref()) {
+        Ok(services) => services,
+        Err(error) => {
+            eprintln!("{error}");
+            return 1;
+        }
+    };
+    match services.run(command) {
+        Ok(outcome) if command.wants_json() => {
+            println!("{}", outcome.to_json());
+            outcome.exit_code()
+        }
+        Ok(outcome) => {
+            println!("{}", outcome.to_text());
+            outcome.exit_code()
         }
         Err(error) => {
             fexarium_domain::log_error!("{error}");
-            std::process::exit(2);
+            1
         }
     }
 }

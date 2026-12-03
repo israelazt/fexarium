@@ -49,4 +49,5 @@ Las flechas solo van hacia abajo. `app` y `platform` no se ven entre sí.
 - [x] Sondas de la red y de los enlaces (`examples/probe_web.rs`, `examples/probe_links.rs`).
 - [x] Reglas puras en `domain`: versiones, nombres, manifiesto, catálogo, releases, rutas, estado, `PATH`, *shim* y el plan de cambios.
 - [x] Órdenes en `app` contra los puertos, probadas con falsos: instalar (con diario que deshace), actualizar, volver atrás, desinstalar, `self`, `list`, `search`, `info` y `doctor`.
-- [ ] Adaptadores de Windows en `platform`, el *shim* y la conexión en el programa.
+- [x] Adaptadores de Windows en `platform` (red, archivos y zip, enlaces, `PATH`, programas, rutas y *sandbox*, log) y la conexión en el programa.
+- [ ] Pruebas de punta a punta, `install.ps1` y la primera versión publicada.

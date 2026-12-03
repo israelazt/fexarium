@@ -18,6 +18,15 @@ pub fn long_form(path: &Path) -> PathBuf {
     }
 }
 
+/// The real folder of the running program, even when it was started through a junction.
+pub fn own_dir() -> Result<PathBuf, String> {
+    let exe = std::env::current_exe().map_err(|e| {
+        fexarium_domain::texts::system_failed("saber qué programa soy", &e.to_string())
+    })?;
+    let real = long_form(&exe);
+    Ok(real.parent().unwrap_or(&real).to_path_buf())
+}
+
 /// Whether two paths name the same file, however they are written.
 pub fn same_file(a: &Path, b: &Path) -> bool {
     a == b || long_form(a) == long_form(b)

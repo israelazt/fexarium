@@ -10,10 +10,10 @@ mod files;
 mod handle;
 #[cfg(windows)]
 mod links;
-mod log_console;
 mod log_file;
 #[cfg(windows)]
 mod machine;
+mod notices;
 #[cfg(windows)]
 mod paths;
 #[cfg(windows)]
@@ -40,10 +40,12 @@ pub use clock::SystemClock;
 pub use files::LocalFiles;
 #[cfg(windows)]
 pub use links::WindowsLinks;
-pub use log_console::install_stderr_log;
 pub use log_file::install_file_log;
 #[cfg(windows)]
 pub use machine::WindowsMachine;
+pub use notices::ConsoleNotices;
+#[cfg(windows)]
+pub use paths::own_dir;
 #[cfg(windows)]
 pub use places::{real_places, sandbox_places};
 #[cfg(windows)]

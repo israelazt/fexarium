@@ -375,3 +375,22 @@ pub const SHIM_ONLY_ON_WINDOWS: &str = "fexarium-shim solo funciona en Windows";
 pub fn shim_failed(target: &str) -> String {
     format!("fexarium-shim: no encuentro {target}; ejecuta fexarium doctor --fix")
 }
+
+pub const ONLY_ON_WINDOWS: &str = "fexarium solo funciona en Windows de momento";
+
+pub fn in_sandbox(folder: &str) -> String {
+    format!("Sandbox: todo va a {folder} y a una rama de pruebas del registro")
+}
+
+pub fn progress(what: &str, done: u64, total: Option<u64>) -> String {
+    let kilo = |bytes: u64| bytes / 1000;
+    match total.filter(|t| *t > 0) {
+        Some(total) => format!(
+            "Descargando {what}… {} % ({} kB de {} kB)",
+            done.saturating_mul(100) / total,
+            kilo(done),
+            kilo(total)
+        ),
+        None => format!("Descargando {what}… {} kB", kilo(done)),
+    }
+}
