@@ -64,7 +64,8 @@ fn each_crate_depends_only_on_what_the_layers_allow() {
     // domain <- platform, app <- the binary. A new one is added here with a reason.
     let allowed: [(&str, &[&str]); 5] = [
         ("fexarium-domain", &["serde", "serde_json"]),
-        ("fexarium-platform", &["fexarium-domain", "windows"]),
+        // zip: the packages of the releases (D13).
+        ("fexarium-platform", &["fexarium-domain", "windows", "zip"]),
         // serde and serde_json: the output of the orders and the cached catalog.
         ("fexarium-app", &["fexarium-domain", "serde", "serde_json"]),
         (

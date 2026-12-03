@@ -325,3 +325,26 @@ pub fn answer_not_text(url: &str) -> String {
 pub fn not_written(path: &str, why: &str) -> String {
     format!("no pude escribir {path}: {why}")
 }
+
+pub const ANOTHER_ORDER: &str = "otra orden de fexarium está en marcha";
+pub const ZIP_TOO_BIG: &str = "es más grande de lo admitido (2 GiB o 10 000 archivos)";
+
+pub fn io_failed(what: &str, path: &str, why: &str) -> String {
+    format!("no pude {what} {path}: {why}")
+}
+
+pub fn refused_outside(path: &str) -> String {
+    format!("me niego a borrar fuera de las carpetas de fexarium: {path}")
+}
+
+pub fn refused_link(path: &str) -> String {
+    format!("me niego a borrar a través de un enlace: {path}")
+}
+
+pub fn bad_zip(zip: &str, why: &str) -> String {
+    format!("no pude descomprimir {zip}: {why}")
+}
+
+pub fn dangerous_name(name: &str) -> String {
+    format!("el zip trae un nombre peligroso: «{name}»")
+}

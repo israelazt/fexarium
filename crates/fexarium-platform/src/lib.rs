@@ -4,7 +4,11 @@
 //! tested everywhere.
 
 mod clock;
+#[cfg(windows)]
+mod files;
 mod log_console;
+#[cfg(all(windows, test))]
+mod scratch;
 #[cfg(windows)]
 mod sha256;
 #[cfg(windows)]
@@ -13,6 +17,8 @@ mod web;
 mod wide;
 
 pub use clock::SystemClock;
+#[cfg(windows)]
+pub use files::LocalFiles;
 pub use log_console::install_stderr_log;
 #[cfg(windows)]
 pub use web::WinHttpWeb;

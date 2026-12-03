@@ -182,7 +182,7 @@ impl Files for FakeFiles {
     fn lock(&self) -> Result<Box<dyn LockGuard>, String> {
         let mut world = self.world.borrow_mut();
         if world.locked {
-            return Err("otra orden de fexarium está en marcha".into());
+            return Err(fexarium_domain::texts::ANOTHER_ORDER.into());
         }
         world.locked = true;
         Ok(Box::new(Held(self.world.clone())))

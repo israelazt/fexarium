@@ -13,6 +13,7 @@ workspace = true
 fexarium-domain = { path = "../fexarium-domain" }
 
 [target.'cfg(windows)'.dependencies]
+zip = { workspace = true }
 windows = { workspace = true, features = [
     "Win32_Foundation",
     "Win32_Networking_WinHttp",
