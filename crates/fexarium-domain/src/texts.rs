@@ -222,3 +222,23 @@ pub fn new_command(command: &str) -> String {
 pub fn new_shortcut(name: &str) -> String {
     format!(r"Menú Inicio: Fexarium\{name}")
 }
+
+pub const NOTHING_INSTALLED: &str = "No hay apps instaladas";
+
+pub fn app_is_open(id: &str, programs: &str) -> String {
+    format!("{id} está abierta ({programs}); ciérrala o repite con --close")
+}
+
+pub fn did_not_close(id: &str, programs: &str) -> String {
+    format!(
+        "{id} sigue abierta ({programs}) 10 s después de pedirle que se cierre: ciérrala a mano"
+    )
+}
+
+pub fn updated(id: &str, version: &str) -> String {
+    format!("{id} actualizada a {version}")
+}
+
+pub fn rolled_back(id: &str, version: &str) -> String {
+    format!("{id} vuelve a {version}")
+}

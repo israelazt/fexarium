@@ -109,6 +109,24 @@ impl Plan {
         self.write_shim_before_saving(id, command, target);
     }
 
+    /// Writes again the shim of every command of every app: the shim program changed.
+    pub fn rewrite_every_shim(&mut self) {
+        let all: Vec<(String, String, String)> = self
+            .state
+            .apps
+            .iter()
+            .flat_map(|a| {
+                a.manifest
+                    .commands
+                    .iter()
+                    .map(|c| (a.id.clone(), c.name.clone(), c.path.clone()))
+            })
+            .collect();
+        for (id, command, target) in all {
+            self.write_shim_before_saving(&id, &command, target);
+        }
+    }
+
     fn write_shim_before_saving(&mut self, id: &str, command: &str, target: String) {
         let written = self
             .changes

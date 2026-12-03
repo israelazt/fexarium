@@ -7,12 +7,14 @@
 pub mod apply;
 pub mod command;
 pub mod install;
+pub mod open_apps;
 pub mod outcome;
 pub mod resolve;
 pub mod services;
 pub mod stage;
 #[cfg(test)]
 mod testing;
+pub mod update;
 
 pub use command::{version_line, Command, HELP};
 pub use outcome::Outcome;

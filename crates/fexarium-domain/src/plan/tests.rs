@@ -426,3 +426,21 @@ fn a_command_whose_program_changed_kind_gets_its_shim_again() {
     same.set_kind("app", "app", Subsystem::Console);
     assert_eq!(same.changes.len(), 3);
 }
+
+#[test]
+fn a_new_shim_program_reaches_every_command_once() {
+    let mut state = state_with(&["1.0.0"]);
+    state.put(InstalledApp::new(&cli("1.0.0"), true, 0));
+    let mut plan = update_to(&state, &manifest("app", "2.0.0", &["more"], &[])).unwrap();
+    plan.rewrite_every_shim();
+    let shims: Vec<&Change> = plan
+        .changes
+        .iter()
+        .filter(|c| matches!(c, Change::WriteShim { .. }))
+        .collect();
+    assert_eq!(shims.len(), 2, "{shims:?}");
+    assert_eq!(
+        plan.changes.iter().rposition(|c| c == &Change::SaveState),
+        Some(plan.changes.len() - 1)
+    );
+}

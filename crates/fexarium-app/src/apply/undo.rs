@@ -76,9 +76,9 @@ impl Applier<'_> {
             files.remove(&exe)?;
             return files.remove(&file);
         };
-        if !files.exists(&exe) {
-            files.copy(&self.shim, &exe)?;
-        }
+        // The shim of the program that runs: the one the old version had.
+        let running = self.services.host.exe_dir.join(super::SHIM_EXE);
+        files.replace_in_use(&running, &exe)?;
         files.write_atomic(&file, text)
     }
 
