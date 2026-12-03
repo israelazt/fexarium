@@ -65,7 +65,8 @@ fn each_crate_depends_only_on_what_the_layers_allow() {
     let allowed: [(&str, &[&str]); 5] = [
         ("fexarium-domain", &["serde", "serde_json"]),
         ("fexarium-platform", &["fexarium-domain", "windows"]),
-        ("fexarium-app", &["fexarium-domain"]),
+        // serde and serde_json: the output of the orders and the cached catalog.
+        ("fexarium-app", &["fexarium-domain", "serde", "serde_json"]),
         (
             "fexarium",
             &["fexarium-domain", "fexarium-platform", "fexarium-app"],

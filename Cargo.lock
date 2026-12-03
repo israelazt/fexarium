@@ -16,6 +16,8 @@ name = "fexarium-app"
 version = "0.0.1"
 dependencies = [
  "fexarium-domain",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

@@ -5,6 +5,7 @@
 #![forbid(unsafe_code)]
 
 pub mod command;
+pub mod services;
 pub mod status;
 #[cfg(test)]
 mod testing;

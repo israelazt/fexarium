@@ -30,7 +30,7 @@ mod tests {
 
     #[test]
     fn it_reports_the_version_and_times_the_check() {
-        let report = StatusService::new(FakeClock::ticking(4)).check();
+        let report = StatusService::new(FakeClock::ticking(4, Default::default())).check();
         assert_eq!(report.took_ms, 4);
         assert_eq!(report.version, env!("CARGO_PKG_VERSION"));
     }

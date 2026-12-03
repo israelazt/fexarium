@@ -109,7 +109,10 @@ mod tests {
     #[test]
     fn version_writes_the_line_the_install_contract_expects() {
         let command = Command::parse(&["--version"]).unwrap();
-        let out = command.run(&StatusService::new(FakeClock::ticking(1)));
+        let out = command.run(&StatusService::new(FakeClock::ticking(
+            1,
+            Default::default(),
+        )));
         let expected = format!("fexarium {}", env!("CARGO_PKG_VERSION"));
         assert_eq!((out.ok, out.text), (true, expected));
         assert!(Command::parse(&["--version", "--json"])
@@ -119,7 +122,7 @@ mod tests {
 
     #[test]
     fn status_prints_the_report() {
-        let service = StatusService::new(FakeClock::ticking(2));
+        let service = StatusService::new(FakeClock::ticking(2, Default::default()));
         let out = Command::Status { json: false }.run(&service);
         assert!(out.ok && out.text.contains("2 ms"), "{}", out.text);
     }
