@@ -4,7 +4,7 @@
 /// Folders of fexarium itself, which no app may take.
 const RESERVED: [&str; 3] = ["apps", "bin", "cli"];
 
-/// The only parent a data folder of an app may have (garantía of `--purge`).
+/// The only parent a data folder of an app may have (the guarantee of `--purge`).
 const DATA_PARENT: &str = r"%LOCALAPPDATA%\Fexarium\";
 
 /// Characters Windows does not accept in a file name.

@@ -1,66 +1,115 @@
 # Fexarium
 
-Instala, actualiza, devuelve a la versión anterior y quita las apps de la familia Fexarium en Windows, desde las Releases de GitHub. Sin administrador: todo va en tu perfil.
+[![Rust](https://github.com/israelazt/fexarium/actions/workflows/rust.yml/badge.svg)](https://github.com/israelazt/fexarium/actions/workflows/rust.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Instalar
+One command to install, update, roll back and remove the Fexarium family of apps on Windows, straight from GitHub Releases.
 
-> Todavía no hay ninguna versión publicada: la línea de abajo funcionará con la primera Release. Mientras tanto, compílalo (ver «Compilar»).
+- **No installers, no administrator.** Everything lives inside your user profile.
+- **Checked before it is switched on.** The download's SHA-256, the contract inside the package and the program's own answer are all verified first. If a step fails, what was done is undone.
+- **Updates you can take back.** The previous version stays on disk; `rollback` switches to it.
+- **Leaves no surprises.** One entry in your `Path`, one Start menu folder, one folder of programs, and a command that removes them.
 
-En PowerShell:
+> [!NOTE]
+> There is no published release yet: the install line below starts working with the first one. Until then, [build it from source](#build-from-source).
+
+> [!NOTE]
+> The program's own messages and help are currently in Spanish.
+
+## Install
+
+In PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/israelazt/fexarium/main/install.ps1 | iex
 ```
 
-Descarga la última versión publicada, comprueba su `sha256` y la instala. Después abre una terminal nueva. Necesita Windows 10 2004 (compilación 19041) o posterior.
+This downloads the latest release, checks its SHA-256 and installs it for your user. Then open a new terminal. You need Windows 10 version 2004 (build 19041) or later. You can [read the script](install.ps1) before running it.
 
-## Órdenes
+## Quick start
 
-| Orden | Ejemplo | Qué hace |
-|---|---|---|
-| `search` | `fexarium search video` | Busca en el catálogo |
-| `info` | `fexarium info spectrifex` | Qué es una app, sin instalarla |
-| `install` | `fexarium install spectrifex` | Instala la última versión (`spectrifex@0.0.1` para una concreta; `--dry-run` solo cuenta qué haría) |
-| `list` | `fexarium list --json` | Lo instalado, sin usar la red |
-| `update` | `fexarium update --check` | Pone al día una app o todas (`--check` solo mira; `--close` pide cerrar la que esté abierta) |
-| `rollback` | `fexarium rollback spectrifex` | Vuelve a la versión anterior |
-| `uninstall` | `fexarium uninstall spectrifex --purge` | La quita; `--purge` manda además sus datos a la Papelera |
-| `doctor` | `fexarium doctor --fix` | Compara lo instalado con lo que hay y rehace lo que falte |
-| `self uninstall` | `fexarium self uninstall --all` | Quita las apps y el propio fexarium |
-| `--version`, `help` | `fexarium help` | La versión y la ayuda |
-
-Una app que no está en el catálogo se instala con `fexarium install owner/repo --yes`, si su repo cumple [el contrato](MANIFEST.md). `--yes` significa que confías en ese repo.
-
-Nada se activa sin comprobarlo antes: el `sha256` de la descarga, el contrato que trae dentro y que el programa responda. Si un paso falla, se deshace lo hecho.
-
-## Qué cambia en tu sistema
-
-| Dónde | Qué |
-|---|---|
-| `%LOCALAPPDATA%\Fexarium\apps\<app>\<versión>\` | Los programas. Se guarda la versión activa y la anterior; `current` es un enlace a la activa |
-| `%LOCALAPPDATA%\Fexarium\bin\` | Una orden por programa |
-| `%LOCALAPPDATA%\Fexarium\cli\` | Lo instalado, la copia del catálogo, el registro y las descargas |
-| `%LOCALAPPDATA%\Fexarium\<Nombre>\` | Los datos que escribe cada app |
-| Menú Inicio › `Fexarium` | Los accesos |
-| La variable `Path` de tu usuario | Una sola entrada: `%LOCALAPPDATA%\Fexarium\bin` |
-
-## Cómo se deshace
-
+```powershell
+fexarium search                 # what is in the catalog
+fexarium install spectrifex     # install the latest version
+spectrifex --version            # apps get their own command, and a Start menu shortcut
+fexarium update                 # bring every app, and fexarium itself, up to date
 ```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `fexarium search [text]` | Searches the catalog |
+| `fexarium info <app>` | Describes an app without installing it |
+| `fexarium install <app>[@<version>]` | Installs the latest version, or the one you name (`spectrifex@0.0.1`) |
+| `fexarium list` | Shows what is installed, without using the network |
+| `fexarium update [app]` | Updates one app, or all of them |
+| `fexarium rollback <app>` | Goes back to the previous version |
+| `fexarium uninstall <app>` | Removes an app and keeps its data |
+| `fexarium doctor` | Compares what should be installed with what is there |
+| `fexarium self uninstall` | Removes fexarium itself |
+| `fexarium help`, `fexarium --version` | Help and version |
+
+| Option | Where | Meaning |
+|---|---|---|
+| `--dry-run` | `install`, `uninstall`, `update` | Says what would happen and changes nothing |
+| `--check` | `update` | Only looks for newer versions |
+| `--close` | `uninstall`, `update`, `rollback`, `self uninstall` | Asks a running app to close first; without it, an open app is left alone |
+| `--purge` | `uninstall`, `self uninstall` | Also sends the app's data to the Recycle Bin |
+| `--all` | `self uninstall` | Removes the installed apps too; without it, the command refuses while any remain |
+| `--fix` | `doctor` | Rebuilds what is missing |
+| `--yes` | `install` | Accepts a repository that is not in the catalog |
+| `--json` | `list`, `search`, `info`, `doctor` | Machine-readable output |
+
+Exit codes: `0` success, `1` the command failed, `2` wrong arguments.
+
+### Apps outside the catalog
+
+Any GitHub repository that follows [the install contract](MANIFEST.md) can be installed:
+
+```powershell
+fexarium install owner/repo --yes
+```
+
+`--yes` means you trust that repository: its programs will run with your user's permissions.
+
+## What changes on your system
+
+| Where | What |
+|---|---|
+| `%LOCALAPPDATA%\Fexarium\apps\<app>\<version>\` | The programs. The active version and the previous one are kept; `current` is a link to the active one |
+| `%LOCALAPPDATA%\Fexarium\bin\` | One small launcher per command |
+| `%LOCALAPPDATA%\Fexarium\cli\` | What is installed, the cached catalog, the log and the downloads |
+| `%LOCALAPPDATA%\Fexarium\<Name>\` | The data each app writes |
+| Start menu › `Fexarium` | The shortcuts |
+| Your user's `Path` variable | A single entry: `%LOCALAPPDATA%\Fexarium\bin` |
+
+Fexarium refuses to change anything when run as administrator. It talks only to GitHub, only when a command needs it, and it never checks for updates in the background.
+
+## Uninstall
+
+```powershell
 fexarium self uninstall --all
 ```
 
-Quita las apps, las órdenes, los accesos, la entrada del `Path` (solo la suya) y las carpetas de programas. Los datos de las apps se quedan; con `--purge` van a la Papelera. El programa que está corriendo no se puede borrar: queda en una carpeta de `%TEMP%` que la orden te dice.
+This removes the apps, their commands and shortcuts, fexarium's entry in your `Path` (only its own) and the program folders. App data stays; add `--purge` to send it to the Recycle Bin. A running program cannot delete itself, so it is moved to a folder in `%TEMP%` that the command names.
 
-## Compilar
+## Build from source
 
-Con Rust estable en Windows:
+With stable Rust on Windows:
 
-```
+```powershell
 cargo build --release
 target\release\fexarium.exe help
 ```
 
-Antes de cada commit: `powershell -File tools/check.ps1` (formato, clippy sin avisos y pruebas, guardas incluidas). `tools/e2e.ps1` y `tools/e2e_self.ps1` prueban contra GitHub dentro de una carpeta aparte, sin tocar tu sistema (`FEXARIUM_SANDBOX`).
+`powershell -File tools/check.ps1` runs formatting, Clippy with no warnings and the tests, architecture guards included. `tools/e2e.ps1` and `tools/e2e_self.ps1` run end to end against real GitHub inside a separate folder (`FEXARIUM_SANDBOX`), without touching your system.
 
-Cómo está hecho: [`ARCHITECTURE.md`](ARCHITECTURE.md). Para contribuir: [`CONTRIBUTING.md`](CONTRIBUTING.md). Licencia MIT; las bibliotecas que enlaza, en [`THIRD_PARTY.md`](THIRD_PARTY.md).
+## Project
+
+- [`MANIFEST.md`](MANIFEST.md): how to make your app installable
+- [`ARCHITECTURE.md`](ARCHITECTURE.md): how the code is laid out
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): how to contribute
+- [`THIRD_PARTY.md`](THIRD_PARTY.md): the libraries linked into the programs
+
+Released under the [MIT License](LICENSE).

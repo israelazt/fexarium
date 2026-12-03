@@ -1,10 +1,10 @@
-# El contrato de instalación (`fexarium.json`, *schema* 1)
+# The install contract (`fexarium.json`, schema 1)
 
-Para que `fexarium` instale una app, su repo en GitHub tiene que publicar esto. La verdad está en `crates/fexarium-domain/src/manifest.rs` y sus pruebas.
+For `fexarium` to install an app, its GitHub repository has to publish what is described here. The source of truth is `crates/fexarium-domain/src/manifest.rs` and its tests.
 
-## El archivo
+## The file
 
-En la raíz del repo (y dentro del zip). Ejemplo, el de Spectrifex:
+It goes at the root of the repository, and inside the zip. This is Spectrifex's:
 
 ```json
 {
@@ -29,43 +29,43 @@ En la raíz del repo (y dentro del zip). Ejemplo, el de Spectrifex:
 }
 ```
 
-| Campo | Regla |
+| Field | Rule |
 |---|---|
-| `schema` | `1`. Uno mayor pide un `fexarium` más nuevo |
-| `id` | De 2 a 32: minúsculas, números y `-`, empezando por letra. No `apps`, `bin` ni `cli` |
-| `name`, `description` | No vacíos, hasta 64 y 200 caracteres, sin caracteres de control |
-| `version` | `x.y.z`: tres números, sin `-beta` ni `+build` |
-| `repository` | `owner/repo`; cada parte, hasta 100 de letras, números, `.`, `_` y `-`, sin `..` |
-| `license` | No vacío |
-| `targets` | Tiene `windows-x86_64`; los demás se ignoran |
-| `asset` | Contiene `{version}`, termina en `.zip` y es un nombre de archivo, sin carpetas |
-| `entry`, `commands[].path`, `shortcuts[].target` | Ruta relativa a un `.exe` dentro del zip, sin `.`, `..`, `:` ni raíz |
-| `min_os_build` | La compilación mínima de Windows; opcional |
-| `commands[].name` | De 1 a 32: minúsculas, números y `-`; sin repetir. `fexarium` y `fexarium-shim` están reservados |
-| `shortcuts[].name` | De 1 a 64, sin `\ / : * ? " < > \|`, sin terminar en `.` ni en espacio; sin repetir |
-| `data_dirs[]` | Cada una, exactamente `%LOCALAPPDATA%\Fexarium\<Nombre>`: lo único que `--purge` manda a la Papelera |
-| `check` | `args`, una lista (puede ir vacía); `expect_prefix`, no vacío |
+| `schema` | `1`. A higher one asks for a newer `fexarium` |
+| `id` | 2 to 32 characters: lowercase letters, digits and `-`, starting with a letter. Not `apps`, `bin` or `cli` |
+| `name`, `description` | Not empty, up to 64 and 200 characters, no control characters |
+| `version` | `x.y.z`: three numbers, no `-beta` or `+build` |
+| `repository` | `owner/repo`; each part up to 100 letters, digits, `.`, `_` and `-`, without `..` |
+| `license` | Not empty |
+| `targets` | Has `windows-x86_64`; any other is ignored |
+| `asset` | Contains `{version}`, ends in `.zip` and is a file name, without folders |
+| `entry`, `commands[].path`, `shortcuts[].target` | A relative path to an `.exe` inside the zip, without `.`, `..`, `:` or a root |
+| `min_os_build` | The minimum Windows build; optional |
+| `commands[].name` | 1 to 32 characters: lowercase letters, digits and `-`; no repeats. `fexarium` and `fexarium-shim` are reserved |
+| `shortcuts[].name` | 1 to 64 characters, without `\ / : * ? " < > \|`, not ending in `.` or a space; no repeats |
+| `data_dirs[]` | Each one exactly `%LOCALAPPDATA%\Fexarium\<Name>`: the only thing `--purge` sends to the Recycle Bin |
+| `check` | `args`, a list (it may be empty); `expect_prefix`, not empty |
 
-Los campos que no se conocen se ignoran.
+Unknown fields are ignored.
 
-## La Release
+## The release
 
-1. La etiqueta es `v` + la versión (`v0.0.1`), y el `fexarium.json` de esa etiqueta dice esa versión.
-2. La Release trae el `asset` y `<asset>.sha256`: una línea con los 64 hexadecimales, dos espacios (o un espacio y `*`) y el nombre del zip.
-3. El zip no tiene carpeta raíz y lleva `fexarium.json` en su raíz, con los mismos datos que el de la etiqueta.
+1. The tag is `v` + the version (`v0.0.1`), and the `fexarium.json` at that tag states that version.
+2. The release carries the `asset` and `<asset>.sha256`: one line with the 64 hexadecimal digits, two spaces (or a space and `*`) and the name of the zip.
+3. The zip has no top-level folder and holds `fexarium.json` at its root, with the same data as the one at the tag.
 
-## Lo que la app promete
+## What the app promises
 
-1. **`check`:** se ejecuta `entry` con `args`, desde la carpeta de la versión, sin ventana de consola y con 10 s como máximo. Sale con 0 y la primera línea de su salida es exactamente `expect_prefix` seguido de la versión (`spectrifex 0.0.1`).
-2. Funciona desde cualquier carpeta, también a través del enlace `current`.
-3. Solo escribe en sus `data_dirs`.
-4. Se cierra limpia al pedírselo (`WM_CLOSE`) en menos de 10 s.
+1. **`check`:** `entry` is run with `args`, from the version's folder, without a console window and for 10 s at most. It exits with 0 and the first line of its output is exactly `expect_prefix` followed by the version (`spectrifex 0.0.1`).
+2. It works from any folder, including through the `current` link.
+3. It writes only inside its `data_dirs`.
+4. When asked to close (`WM_CLOSE`), it exits cleanly in under 10 s.
 
-## Entrar en el catálogo
+## Getting into the catalog
 
-Con el catálogo, `fexarium install <id>` basta; sin él hace falta `owner/repo --yes`.
+With a catalog entry, `fexarium install <id>` is enough; without one it takes `owner/repo --yes`.
 
-1. Publica una Release que cumpla lo anterior y pruébala: `fexarium install owner/repo --yes`.
-2. Abre un *pull request* que añada a `catalog.json` tu `id` (el mismo del `fexarium.json`), tu `repository` y una `description`.
+1. Publish a release that meets all of the above and try it: `fexarium install owner/repo --yes`.
+2. Open a pull request that adds to `catalog.json` your `id` (the same as in `fexarium.json`), your `repository` and a `description`.
 
-Una app nueva tarda hasta una hora en aparecer en los equipos que ya tienen el catálogo guardado.
+A new app takes up to an hour to show up on machines that already have the catalog cached.

@@ -1,8 +1,8 @@
-# Software de terceros
+# Third-party software
 
-El código de Fexarium es MIT (ver `LICENSE`). Los programas enlazan estas bibliotecas de Rust, que conservan su licencia. Donde se puede elegir, Fexarium las usa bajo la MIT.
+Fexarium's code is MIT (see `LICENSE`). The programs link these Rust libraries, which keep their own license. Where there is a choice, Fexarium uses them under MIT.
 
-| Biblioteca | Licencia | Dónde |
+| Library | License | Where |
 |---|---|---|
 | `serde` 1.0.229 | MIT OR Apache-2.0 | https://crates.io/crates/serde |
 | `serde_core` 1.0.229 | MIT OR Apache-2.0 | https://crates.io/crates/serde_core |
@@ -37,7 +37,7 @@ El código de Fexarium es MIT (ver `LICENSE`). Los programas enlazan estas bibli
 | `zeroize` 1.9.2 | Apache-2.0 OR MIT | https://crates.io/crates/zeroize |
 | `windows-sys` 0.61.2 | MIT OR Apache-2.0 | https://crates.io/crates/windows-sys |
 
-## Textos de las licencias
+## License texts
 
 `serde`, `serde_core`, `serde_json`, `itoa`, `zmij`:
 
