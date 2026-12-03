@@ -352,3 +352,10 @@ pub fn dangerous_name(name: &str) -> String {
 pub fn not_a_link(path: &str) -> String {
     format!("{path} no es un enlace: no lo toco")
 }
+
+pub const NOT_ANNOUNCED: &str =
+    "no pude avisar a los programas abiertos del cambio del PATH: lo verán las terminales nuevas";
+
+pub fn registry_failed(what: &str, key: &str, value: &str, code: u32) -> String {
+    format!("no pude {what} el valor {value} de HKCU o HKLM, clave {key} (error {code})")
+}

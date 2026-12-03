@@ -13,10 +13,14 @@ mod links;
 mod log_console;
 #[cfg(windows)]
 mod paths;
+#[cfg(windows)]
+mod registry;
 #[cfg(all(windows, test))]
 mod scratch;
 #[cfg(windows)]
 mod sha256;
+#[cfg(windows)]
+mod user_path;
 #[cfg(windows)]
 mod web;
 #[cfg(windows)]
@@ -28,5 +32,7 @@ pub use files::LocalFiles;
 #[cfg(windows)]
 pub use links::WindowsLinks;
 pub use log_console::install_stderr_log;
+#[cfg(windows)]
+pub use user_path::RegistryUserPath;
 #[cfg(windows)]
 pub use web::WinHttpWeb;
