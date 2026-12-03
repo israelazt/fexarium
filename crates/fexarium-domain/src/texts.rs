@@ -261,3 +261,35 @@ pub fn left_in_temp(folder: &str) -> String {
 pub fn left_behind(path: &str, why: &str) -> String {
     format!("Queda {path} ({why}): bórralo a mano")
 }
+
+pub fn still_there(path: &str) -> String {
+    format!("{path} sigue en uso")
+}
+
+pub fn waits_removal(path: &str) -> String {
+    format!("{path} espera a que se pueda borrar")
+}
+
+pub fn version_missing(id: &str, version: &str) -> String {
+    format!("falta la carpeta de {id} {version}: desinstálala e instálala de nuevo")
+}
+
+pub fn junction_wrong(id: &str, version: &str) -> String {
+    format!("el enlace current de {id} no lleva a {version}")
+}
+
+pub fn shim_wrong(id: &str, command: &str) -> String {
+    format!("la orden {command} de {id} falta o no lleva donde debe")
+}
+
+pub fn shortcut_wrong(name: &str) -> String {
+    format!("el acceso «{name}» falta o no lleva donde debe")
+}
+
+pub fn left_over(path: &str) -> String {
+    format!("{path} sobra: quedó de una orden interrumpida")
+}
+
+pub fn not_registered(path: &str) -> String {
+    format!("{path} no está registrada")
+}

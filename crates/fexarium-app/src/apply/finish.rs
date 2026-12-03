@@ -2,6 +2,7 @@
 //! removed and tidying up.
 
 use fexarium_domain::plan::{Change, Plan};
+use fexarium_domain::ports::LockGuard;
 use fexarium_domain::texts;
 
 use super::Applier;
@@ -105,12 +106,17 @@ impl Services {
     }
 
     /// What every order that changes something does first (decision D10 and the lock).
-    pub fn begin(&self) -> Result<Box<dyn fexarium_domain::ports::LockGuard>, String> {
+    pub fn begin(&self) -> Result<Box<dyn LockGuard>, String> {
+        let lock = self.guard()?;
+        self.retry_pending()?;
+        Ok(lock)
+    }
+
+    /// Refuses to run elevated and takes the lock.
+    pub fn guard(&self) -> Result<Box<dyn LockGuard>, String> {
         if self.ports.machine.is_elevated()? {
             return Err(texts::ELEVATED.to_string());
         }
-        let lock = self.ports.files.lock()?;
-        self.retry_pending()?;
-        Ok(lock)
+        self.ports.files.lock()
     }
 }

@@ -6,9 +6,11 @@
 
 pub mod apply;
 pub mod command;
+pub mod doctor;
 pub mod install;
 pub mod open_apps;
 pub mod outcome;
+pub mod queries;
 pub mod resolve;
 pub mod self_install;
 pub mod services;
