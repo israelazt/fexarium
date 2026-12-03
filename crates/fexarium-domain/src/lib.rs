@@ -6,6 +6,7 @@
 
 pub mod example;
 pub mod log;
+pub mod manifest;
 pub mod names;
 pub mod ports;
 pub mod texts;

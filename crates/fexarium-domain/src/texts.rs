@@ -4,3 +4,23 @@
 pub fn bad_version(text: &str) -> String {
     format!("versión no válida: «{text}» (solo x.y.z)")
 }
+
+pub const NO_WINDOWS_TARGET: &str = "no hay versión para windows-x86_64";
+
+pub fn bad_manifest(why: &str) -> String {
+    format!("el fexarium.json no se entiende: {why}")
+}
+
+pub fn newer_schema(schema: u64) -> String {
+    format!(
+        "este programa necesita un fexarium más nuevo (schema {schema}); ejecuta fexarium update fexarium"
+    )
+}
+
+pub fn bad_field(field: &str, value: &str) -> String {
+    format!("{field} no válido: «{value}»")
+}
+
+pub fn data_dir_outside(dir: &str) -> String {
+    format!(r"data_dirs fuera de %LOCALAPPDATA%\Fexarium: «{dir}»")
+}
