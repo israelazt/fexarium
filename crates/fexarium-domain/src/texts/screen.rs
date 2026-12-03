@@ -1,11 +1,13 @@
-//! What the orders print: the help, their results and what `--dry-run` describes.
+//! What the commands print: the help, their results and what `--dry-run` describes.
 
-pub const HELP: &str = "Fexarium: instala y actualiza las apps de la familia Fexarium
+words! {
+    help =>
+"Fexarium: instala y actualiza las apps de la familia Fexarium
 
 Uso:
   fexarium install <app>[@<versión>] [--yes] [--dry-run]   Instala una app
-  fexarium uninstall <app> [--purge] [--close] [--dry-run] La quita; --purge manda sus datos a la Papelera
-  fexarium update [<app>] [--check] [--close] [--dry-run]  Pone al día una app, o todas
+  fexarium uninstall <app> [--purge] [--close] [--dry-run] La quita; --purge envía sus datos a la Papelera
+  fexarium update [<app>] [--check] [--close] [--dry-run]  Actualiza una app, o todas
   fexarium rollback <app> [--close]                        Vuelve a la versión anterior
   fexarium list [--json]                                   Lo instalado
   fexarium search [<texto>] [--json]                       Busca en el catálogo
@@ -13,97 +15,94 @@ Uso:
   fexarium doctor [--fix] [--json]                         Revisa lo instalado
   fexarium self install                                    Instala fexarium (lo hace install.ps1)
   fexarium self uninstall [--all] [--purge] [--close]      Quita fexarium
-  fexarium --version                                       Escribe la versión
+  fexarium --version                                       Muestra la versión
   fexarium help                                            Esta ayuda
 
 <app> es un nombre del catálogo (spectrifex) u owner/repo.
---close pide cerrar la app si está abierta; --yes acepta un repo que no es de la familia.
+--close pide cerrar la app si está abierta; --yes acepta un repositorio que no es de la familia.
+",
+"Fexarium: installs and updates the apps of the Fexarium family
+
+Usage:
+  fexarium install <app>[@<version>] [--yes] [--dry-run]   Installs an app
+  fexarium uninstall <app> [--purge] [--close] [--dry-run] Removes it; --purge sends its data to the Recycle Bin
+  fexarium update [<app>] [--check] [--close] [--dry-run]  Updates one app, or all of them
+  fexarium rollback <app> [--close]                        Goes back to the previous version
+  fexarium list [--json]                                   What is installed
+  fexarium search [<text>] [--json]                        Searches the catalog
+  fexarium info <app> [--json]                             What an app is
+  fexarium doctor [--fix] [--json]                         Checks what is installed
+  fexarium self install                                    Installs fexarium (install.ps1 does it)
+  fexarium self uninstall [--all] [--purge] [--close]      Removes fexarium
+  fexarium --version                                       Prints the version
+  fexarium help                                            This help
+
+<app> is a name of the catalog (spectrifex) or owner/repo.
+--close asks the app to close if it is open; --yes accepts a repository outside the family.
 ";
-
-pub const NOTHING_FOUND: &str =
-    "Ninguna app del catálogo coincide (una app nueva tarda hasta 1 h en aparecer)";
-pub const ALL_IN_ORDER: &str = "Todo está en orden";
-pub const NO_CHANGES: &str = "No haría ningún cambio";
-
-pub fn would_do(changes: &str) -> String {
-    format!("Se haría (no se ha cambiado nada):\n{changes}")
+    nothing_found =>
+        "Ninguna app del catálogo coincide (una app nueva tarda hasta 1 h en aparecer)",
+        "No app of the catalog matches (a new app takes up to 1 h to show up)";
+    all_in_order => "Todo está en orden", "Everything is in order";
+    no_changes => "No haría ningún cambio", "Nothing would change";
+    fixed => "arreglado", "fixed";
+    fixable => "se arregla con --fix", "--fix repairs it";
+    by_hand => "hay que revisarlo a mano", "needs a look by hand";
+    is_installed => "instalada", "installed";
+    is_not_installed => "sin instalar", "not installed";
+    none_of_them => "ninguno", "none";
+    repository_label => "Repositorio", "Repository";
+    license_label => "Licencia", "License";
+    commands_label => "Comandos", "Commands";
+    shortcuts_label => "Accesos directos", "Shortcuts";
+    data_label => "Datos", "Data";
+    will_save_state => "Guardar lo instalado", "Save what is installed";
 }
 
-pub fn previous_note(version: &str) -> String {
-    format!(" (anterior {version})")
-}
-
-pub fn installed_note(version: &str) -> String {
-    format!(" [instalada {version}]")
-}
-
-pub const FIXED: &str = "arreglado";
-pub const FIXABLE: &str = "se arregla con --fix";
-pub const BY_HAND: &str = "hay que mirarlo a mano";
-
-pub fn up_to_date(id: &str, version: &str) -> String {
-    format!("{id}  {version} (al día)")
-}
-
-pub const IS_INSTALLED: &str = "instalada";
-pub const IS_NOT_INSTALLED: &str = "sin instalar";
-pub const NONE_OF_THEM: &str = "ninguna";
-pub const REPOSITORY: &str = "Repositorio";
-pub const LICENSE: &str = "Licencia";
-pub const COMMANDS: &str = "Órdenes";
-pub const SHORTCUTS: &str = "Accesos";
-pub const DATA: &str = "Datos";
-
-pub fn will_extract(id: &str, version: &str) -> String {
-    format!(r"Guardar {id} {version} en apps\{id}\{version}")
-}
-
-pub fn will_activate(id: &str, version: &str) -> String {
-    format!("Activar {id} {version}")
-}
-
-pub fn will_write_command(command: &str, id: &str) -> String {
-    format!("Escribir la orden {command} ({id})")
-}
-
-pub fn will_remove_command(command: &str, id: &str) -> String {
-    format!("Quitar la orden {command} ({id})")
-}
-
-pub fn will_write_shortcut(name: &str) -> String {
-    format!("Escribir el acceso «{name}» del menú Inicio")
-}
-
-pub fn will_remove_shortcut(name: &str) -> String {
-    format!("Quitar el acceso «{name}» del menú Inicio")
-}
-
-pub fn will_remove_link(id: &str) -> String {
-    format!(r"Quitar el enlace apps\{id}\current")
-}
-
-pub fn will_add_to_path(entry: &str) -> String {
-    format!("Añadir {entry} al PATH del usuario")
-}
-
-pub fn will_remove_from_path(entry: &str) -> String {
-    format!("Quitar {entry} del PATH del usuario")
-}
-
-pub const WILL_SAVE_STATE: &str = "Guardar lo instalado";
-
-pub fn will_remove_folder(folder: &str) -> String {
-    format!("Borrar la carpeta {folder}")
-}
-
-pub fn will_recycle(name: &str) -> String {
-    format!("Mandar los datos de «{name}» a la Papelera")
-}
-
-pub fn the_shortcut(name: &str) -> String {
-    format!("el acceso «{name}»")
-}
-
-pub fn quoted_field(field: &str, value: &str) -> String {
-    format!("{field} «{value}»")
+phrases! {
+    would_do(changes: &str) =>
+        "Se haría (no se ha cambiado nada):\n{changes}",
+        "This would be done (nothing was changed):\n{changes}";
+    previous_note(version: &str) =>
+        " (anterior {version})",
+        " (previous {version})";
+    installed_note(version: &str) =>
+        " [instalada {version}]",
+        " [installed {version}]";
+    up_to_date(id: &str, version: &str) =>
+        "{id}  {version} (al día)",
+        "{id}  {version} (up to date)";
+    will_extract(id: &str, version: &str) =>
+        r"Guardar {id} {version} en apps\{id}\{version}",
+        r"Store {id} {version} in apps\{id}\{version}";
+    will_activate(id: &str, version: &str) =>
+        "Activar {id} {version}",
+        "Activate {id} {version}";
+    will_write_command(command: &str, id: &str) =>
+        "Crear el comando {command} ({id})",
+        "Write the command {command} ({id})";
+    will_remove_command(command: &str, id: &str) =>
+        "Quitar el comando {command} ({id})",
+        "Remove the command {command} ({id})";
+    will_write_shortcut(name: &str) =>
+        "Crear el acceso directo “{name}” en el menú Inicio",
+        "Write the Start menu shortcut “{name}”";
+    will_remove_shortcut(name: &str) =>
+        "Quitar el acceso directo “{name}” del menú Inicio",
+        "Remove the Start menu shortcut “{name}”";
+    will_remove_link(id: &str) =>
+        r"Quitar el enlace apps\{id}\current",
+        r"Remove the link apps\{id}\current";
+    will_add_to_path(entry: &str) =>
+        "Agregar {entry} al PATH del usuario",
+        "Add {entry} to the PATH of the user";
+    will_remove_from_path(entry: &str) =>
+        "Quitar {entry} del PATH del usuario",
+        "Remove {entry} from the PATH of the user";
+    will_remove_folder(folder: &str) =>
+        "Borrar la carpeta {folder}",
+        "Delete the folder {folder}";
+    will_recycle(name: &str) =>
+        "Enviar los datos de “{name}” a la Papelera de reciclaje",
+        "Send the data of “{name}” to the Recycle Bin";
 }

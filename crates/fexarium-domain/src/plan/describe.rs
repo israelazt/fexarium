@@ -15,7 +15,7 @@ impl Change {
             Self::RemoveJunction { id } => texts::will_remove_link(id),
             Self::AddToPath { entry } => texts::will_add_to_path(entry),
             Self::RemoveFromPath { entry } => texts::will_remove_from_path(entry),
-            Self::SaveState => texts::WILL_SAVE_STATE.to_string(),
+            Self::SaveState => texts::will_save_state().to_string(),
             Self::RemoveFolder { relative } => texts::will_remove_folder(relative),
             Self::RecycleData { name } => texts::will_recycle(name),
         }

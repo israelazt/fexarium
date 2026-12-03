@@ -69,7 +69,7 @@ impl Services {
     fn warn_if_not_on_path(&self) {
         let found = self.ports.user_path.read();
         if found.is_ok_and(|value| !has_entry(value.as_ref(), &self.path_entry())) {
-            self.warn(texts::NOT_ON_PATH);
+            self.warn(texts::not_on_path());
         }
     }
 }

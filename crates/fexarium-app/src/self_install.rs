@@ -30,7 +30,7 @@ impl Services {
     /// Installs the package the running program came in.
     pub fn self_install(&self) -> Result<Outcome, String> {
         if self.host.exe_dir.starts_with(self.layout.root()) {
-            return Err(texts::SELF_INSTALL_FROM_INSIDE.to_string());
+            return Err(texts::self_install_from_inside().to_string());
         }
         let _lock = self.begin()?;
         let manifest = self.own_package()?;
@@ -60,7 +60,7 @@ impl Services {
     fn own_package(&self) -> Result<Manifest, String> {
         let path = self.host.exe_dir.join("fexarium.json");
         let text = self.ports.files.read_text(&path)?;
-        Manifest::parse(&text.ok_or(texts::PACKAGE_WITHOUT_MANIFEST)?)
+        Manifest::parse(&text.ok_or(texts::package_without_manifest())?)
     }
 
     fn self_install_plan(&self, state: &State, manifest: &Manifest) -> Result<Plan, String> {
@@ -129,7 +129,7 @@ impl Services {
         // The lock lives in a folder that is about to go.
         drop(lock);
         lines.extend(self.remove_own_folders(&plan));
-        lines.push(texts::SELF_UNINSTALLED.to_string());
+        lines.push(texts::self_uninstalled().to_string());
         if self.ports.files.exists(&aside) {
             lines.push(texts::left_in_temp(&aside.to_string_lossy()));
         }
@@ -213,7 +213,7 @@ fn self_installed_lines(manifest: &Manifest, plan: &Plan) -> Vec<String> {
         .iter()
         .any(|c| matches!(c, Change::AddToPath { .. }))
     {
-        lines.push(texts::OPEN_A_NEW_TERMINAL.to_string());
+        lines.push(texts::open_a_new_terminal().to_string());
     }
     lines
 }

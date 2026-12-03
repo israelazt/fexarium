@@ -81,16 +81,16 @@ fn failed(what: &str, lnk: &Path, why: impl std::fmt::Display) -> String {
 /// Writes the shortcut and reads back where it leads.
 pub fn write(lnk: &Path, spec: &ShortcutSpec) -> Result<(), String> {
     if let Some(parent) = lnk.parent() {
-        fs::create_dir_all(parent).map_err(|e| failed(texts::verb::CREATE, parent, e))?;
+        fs::create_dir_all(parent).map_err(|e| failed(texts::verb::create(), parent, e))?;
     }
-    save(lnk, spec).map_err(|e| failed(texts::verb::WRITE_SHORTCUT, lnk, e))?;
+    save(lnk, spec).map_err(|e| failed(texts::verb::write_shortcut(), lnk, e))?;
     match read(lnk)? {
         // The shell may give a path back in its long form.
         Some(found) if same_file(&found, &spec.target) => Ok(()),
         _ => Err(failed(
-            texts::verb::WRITE_SHORTCUT,
+            texts::verb::write_shortcut(),
             lnk,
-            texts::NOT_AS_ASKED,
+            texts::not_as_asked(),
         )),
     }
 }
@@ -101,12 +101,12 @@ pub fn read(lnk: &Path) -> Result<Option<PathBuf>, String> {
     }
     load(lnk)
         .map(Some)
-        .map_err(|e| failed(texts::verb::READ_SHORTCUT, lnk, e))
+        .map_err(|e| failed(texts::verb::read_shortcut(), lnk, e))
 }
 
 pub fn remove(lnk: &Path) -> Result<(), String> {
     if !lnk.is_file() {
         return Ok(());
     }
-    fs::remove_file(lnk).map_err(|e| failed(texts::verb::REMOVE_SHORTCUT, lnk, e))
+    fs::remove_file(lnk).map_err(|e| failed(texts::verb::remove_shortcut(), lnk, e))
 }

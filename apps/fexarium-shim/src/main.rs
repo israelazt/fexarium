@@ -27,6 +27,6 @@ fn run() -> Result<i32, String> {
 
 #[cfg(not(windows))]
 fn main() {
-    eprintln!("{}", fexarium_domain::texts::SHIM_ONLY_ON_WINDOWS);
+    eprintln!("{}", fexarium_domain::texts::shim_only_on_windows());
     std::process::exit(1);
 }

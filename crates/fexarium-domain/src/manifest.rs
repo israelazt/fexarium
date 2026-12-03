@@ -185,7 +185,7 @@ impl Manifest {
         self.targets
             .windows_x86_64
             .as_ref()
-            .ok_or_else(|| texts::NO_WINDOWS_TARGET.to_string())
+            .ok_or_else(|| texts::no_windows_target().to_string())
     }
 
     /// The name of the zip of this version.

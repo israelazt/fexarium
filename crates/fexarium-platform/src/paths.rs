@@ -22,7 +22,7 @@ pub fn long_form(path: &Path) -> PathBuf {
 pub fn own_dir() -> Result<PathBuf, String> {
     let exe = std::env::current_exe().map_err(|e| {
         fexarium_domain::texts::system_failed(
-            fexarium_domain::texts::verb::ASK_OWN_PROGRAM,
+            fexarium_domain::texts::verb::ask_own_program(),
             &e.to_string(),
         )
     })?;

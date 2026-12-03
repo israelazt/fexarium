@@ -92,11 +92,11 @@ impl Outcome {
             Self::Done { lines } => lines.join("\n"),
             Self::NothingToDo(message) => message.clone(),
             Self::Planned(plan) => planned_text(plan),
-            Self::Installed(rows) => rows_text(rows, texts::NOTHING_INSTALLED, app_line),
-            Self::Found(rows) => rows_text(rows, texts::NOTHING_FOUND, catalog_line),
+            Self::Installed(rows) => rows_text(rows, texts::nothing_installed(), app_line),
+            Self::Found(rows) => rows_text(rows, texts::nothing_found(), catalog_line),
             Self::Info(info) => info_text(info),
-            Self::Health(findings) => rows_text(findings, texts::ALL_IN_ORDER, finding_line),
-            Self::Updates(rows) => rows_text(rows, texts::NOTHING_INSTALLED, update_line),
+            Self::Health(findings) => rows_text(findings, texts::all_in_order(), finding_line),
+            Self::Updates(rows) => rows_text(rows, texts::nothing_installed(), update_line),
         }
     }
 
@@ -132,7 +132,7 @@ fn rows_text<T>(rows: &[T], empty: &str, line: fn(&T) -> String) -> String {
 
 fn planned_text(plan: &Plan) -> String {
     if plan.changes.is_empty() {
-        return texts::NO_CHANGES.to_string();
+        return texts::no_changes().to_string();
     }
     let changes: Vec<String> = plan.describe().iter().map(|c| format!("  {c}")).collect();
     texts::would_do(&changes.join("\n"))
@@ -156,9 +156,9 @@ fn catalog_line(row: &CatalogRow) -> String {
 
 fn finding_line(finding: &Finding) -> String {
     let state = match (finding.fixed, &finding.fix) {
-        (true, _) => texts::FIXED,
-        (false, Some(_)) => texts::FIXABLE,
-        (false, None) => texts::BY_HAND,
+        (true, _) => texts::fixed(),
+        (false, Some(_)) => texts::fixable(),
+        (false, None) => texts::by_hand(),
     };
     format!("{} ({state})", finding.what)
 }
@@ -173,13 +173,13 @@ fn update_line(row: &UpdateRow) -> String {
 
 fn info_text(info: &InfoView) -> String {
     let state = if info.installed {
-        texts::IS_INSTALLED
+        texts::is_installed()
     } else {
-        texts::IS_NOT_INSTALLED
+        texts::is_not_installed()
     };
     let list = |items: &[String]| {
         if items.is_empty() {
-            texts::NONE_OF_THEM.to_string()
+            texts::none_of_them().to_string()
         } else {
             items.join(", ")
         }
@@ -189,15 +189,15 @@ fn info_text(info: &InfoView) -> String {
         info.name,
         info.version,
         info.description,
-        texts::REPOSITORY,
+        texts::repository_label(),
         info.repository,
-        texts::LICENSE,
+        texts::license_label(),
         info.license,
-        texts::COMMANDS,
+        texts::commands_label(),
         list(&info.commands),
-        texts::SHORTCUTS,
+        texts::shortcuts_label(),
         list(&info.shortcuts),
-        texts::DATA,
+        texts::data_label(),
         list(&info.data_dirs),
     )
 }

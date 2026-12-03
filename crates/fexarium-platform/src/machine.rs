@@ -47,11 +47,11 @@ impl Machine for WindowsMachine {
         let found = read_text(HKEY_LOCAL_MACHINE, CURRENT_VERSION, "CurrentBuildNumber")?;
         found
             .and_then(|t| t.text.trim().parse().ok())
-            .ok_or_else(|| texts::NO_OS_BUILD.to_string())
+            .ok_or_else(|| texts::no_os_build().to_string())
     }
 
     fn is_elevated(&self) -> Result<bool, String> {
-        elevation().map_err(|e| texts::system_failed(texts::verb::ASK_ELEVATION, &e.to_string()))
+        elevation().map_err(|e| texts::system_failed(texts::verb::ask_elevation(), &e.to_string()))
     }
 }
 

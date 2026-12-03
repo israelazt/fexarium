@@ -73,9 +73,9 @@ impl Services {
     /// The folder holds what the contract says, and its program answers the check.
     pub fn verify(&self, manifest: &Manifest, folder: &Path) -> Result<Kinds, String> {
         let inner = self.ports.files.read_text(&folder.join("fexarium.json"))?;
-        let inner = Manifest::parse(&inner.ok_or(texts::ZIP_WITHOUT_MANIFEST)?)?;
+        let inner = Manifest::parse(&inner.ok_or(texts::zip_without_manifest())?)?;
         if !inner.same_as(manifest) {
-            return Err(texts::ZIP_MANIFEST_DIFFERS.to_string());
+            return Err(texts::zip_manifest_differs().to_string());
         }
         let entry = self.program_in(folder, &manifest.target()?.entry)?;
         for shortcut in &manifest.shortcuts {

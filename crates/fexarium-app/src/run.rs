@@ -1,6 +1,6 @@
 //! From an order to the service that carries it out.
 
-use crate::command::{version_line, Command, HELP};
+use crate::command::{help, version_line, Command};
 use crate::outcome::Outcome;
 use crate::services::Services;
 
@@ -9,7 +9,7 @@ impl Command {
     pub fn fixed_answer(&self) -> Option<String> {
         match self {
             Self::Version => Some(version_line()),
-            Self::Help => Some(HELP.to_string()),
+            Self::Help => Some(help().to_string()),
             _ => None,
         }
     }
@@ -41,7 +41,7 @@ impl Services {
                 self.self_uninstall(*all, *purge, *close)
             }
             Command::Version => Ok(Outcome::done(version_line())),
-            Command::Help => Ok(Outcome::done(HELP.to_string())),
+            Command::Help => Ok(Outcome::done(help().to_string())),
         }
     }
 }

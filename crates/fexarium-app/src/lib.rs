@@ -21,6 +21,6 @@ mod testing;
 pub mod uninstall;
 pub mod update;
 
-pub use command::{version_line, Command, HELP};
+pub use command::{help, version_line, Command};
 pub use outcome::Outcome;
 pub use services::{Host, Ports, Services};

@@ -163,7 +163,7 @@ impl Applier<'_> {
         journal: &mut Vec<Undo>,
     ) -> Result<(), String> {
         let files = &self.services.ports.files;
-        let name = exe.file_name().ok_or(texts::NO_NAME)?;
+        let name = exe.file_name().ok_or(texts::no_name())?;
         let to = folder.join(name);
         journal.push(Undo::Rename {
             from: exe.to_path_buf(),
@@ -236,14 +236,14 @@ impl Applier<'_> {
         };
         let Some(new) = new else {
             if !add {
-                self.services.warn(texts::PATH_ENTRY_NOT_FOUND);
+                self.services.warn(texts::path_entry_not_found());
             }
             return Ok(());
         };
         journal.push(Undo::Path(current));
         user_path.write(&new)?;
         if user_path.read()?.as_ref() != Some(&new) {
-            return Err(texts::PATH_NOT_WRITTEN.to_string());
+            return Err(texts::path_not_written().to_string());
         }
         self.services.announce();
         Ok(())

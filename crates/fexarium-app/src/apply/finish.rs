@@ -115,7 +115,7 @@ impl Services {
     /// Refuses to run elevated and takes the lock.
     pub fn guard(&self) -> Result<Box<dyn LockGuard>, String> {
         if self.ports.machine.is_elevated()? {
-            return Err(texts::ELEVATED.to_string());
+            return Err(texts::elevated().to_string());
         }
         self.ports.files.lock()
     }

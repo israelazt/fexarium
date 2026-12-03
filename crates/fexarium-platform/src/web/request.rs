@@ -137,20 +137,21 @@ impl Answer {
                 break;
             }
             total += read as u64;
-            take(block.get(..read).ok_or_else(texts::download_cut)?)?;
+            take(block.get(..read).ok_or_else(texts::download_cut_off)?)?;
         }
         match expected {
-            Some(expected) if expected != total => Err(texts::download_cut()),
+            Some(expected) if expected != total => Err(texts::download_cut_off().to_string()),
             _ => Ok(()),
         }
     }
 
     fn read_block(&self, block: &mut [u8]) -> Result<usize, String> {
-        let length = u32::try_from(block.len()).map_err(|_| texts::download_cut())?;
+        let length =
+            u32::try_from(block.len()).map_err(|_| texts::download_cut_off().to_string())?;
         let mut read = 0u32;
         // SAFETY: the length passed is the length of `block`.
         unsafe { WinHttpReadData(self.request.0, block.as_mut_ptr().cast(), length, &mut read) }
             .map_err(|e| failed(&e))?;
-        usize::try_from(read).map_err(|_| texts::download_cut())
+        usize::try_from(read).map_err(|_| texts::download_cut_off().to_string())
     }
 }

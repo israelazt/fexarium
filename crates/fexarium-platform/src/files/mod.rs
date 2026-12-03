@@ -81,8 +81,8 @@ fn set_aside(to: &Path) -> Result<PathBuf, String> {
     let aside = (1u32..)
         .map(|n| beside(to, &format!(".old-{n}")))
         .find(|p| !p.exists())
-        .ok_or_else(|| texts::io_failed(texts::verb::SET_ASIDE, &to.to_string_lossy(), ""))?;
-    move_file(to, &aside, MOVE_FILE_FLAGS(0)).map_err(failed(texts::verb::SET_ASIDE, to))?;
+        .ok_or_else(|| texts::io_failed(texts::verb::set_aside(), &to.to_string_lossy(), ""))?;
+    move_file(to, &aside, MOVE_FILE_FLAGS(0)).map_err(failed(texts::verb::set_aside(), to))?;
     Ok(aside)
 }
 
@@ -97,7 +97,7 @@ impl Files for LocalFiles {
         match fs::read_to_string(path) {
             Ok(text) => Ok(Some(text)),
             Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
-            Err(error) => Err(failed(texts::verb::READ, path)(error)),
+            Err(error) => Err(failed(texts::verb::read(), path)(error)),
         }
     }
 
@@ -105,12 +105,12 @@ impl Files for LocalFiles {
         let mut head = Vec::new();
         File::open(path)
             .and_then(|file| file.take(max as u64).read_to_end(&mut head))
-            .map_err(failed(texts::verb::READ, path))?;
+            .map_err(failed(texts::verb::read(), path))?;
         Ok(head)
     }
 
     fn write_atomic(&self, path: &Path, text: &str) -> Result<(), String> {
-        let said = failed(texts::verb::WRITE, path);
+        let said = failed(texts::verb::write(), path);
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent).map_err(&said)?;
         }
@@ -141,28 +141,28 @@ impl Files for LocalFiles {
         let entries = match fs::read_dir(dir) {
             Ok(entries) => entries,
             Err(error) if error.kind() == ErrorKind::NotFound => return Ok(Vec::new()),
-            Err(error) => return Err(failed(texts::verb::LIST, dir)(error)),
+            Err(error) => return Err(failed(texts::verb::list(), dir)(error)),
         };
         let mut names = entries
             .map(|e| e.map(|e| e.file_name().to_string_lossy().into_owned()))
             .collect::<Result<Vec<_>, _>>()
-            .map_err(failed(texts::verb::LIST, dir))?;
+            .map_err(failed(texts::verb::list(), dir))?;
         names.sort();
         Ok(names)
     }
 
     fn create_dir(&self, path: &Path) -> Result<(), String> {
-        fs::create_dir_all(path).map_err(failed(texts::verb::CREATE, path))
+        fs::create_dir_all(path).map_err(failed(texts::verb::create(), path))
     }
 
     fn rename(&self, from: &Path, to: &Path) -> Result<(), String> {
-        move_file(from, to, MOVE_FILE_FLAGS(0)).map_err(failed(texts::verb::MOVE_TO, to))
+        move_file(from, to, MOVE_FILE_FLAGS(0)).map_err(failed(texts::verb::move_to(), to))
     }
 
     fn copy(&self, from: &Path, to: &Path) -> Result<(), String> {
         retrying(|| fs::copy(from, to))
             .map(|_| ())
-            .map_err(failed(texts::verb::COPY_TO, to))
+            .map_err(failed(texts::verb::copy_to(), to))
     }
 
     fn replace_in_use(&self, from: &Path, to: &Path) -> Result<(), String> {
@@ -173,7 +173,7 @@ impl Files for LocalFiles {
         let aside = set_aside(to)?;
         if let Err(error) = self.copy(from, to) {
             move_file(&aside, to, MOVEFILE_REPLACE_EXISTING)
-                .map_err(failed(texts::verb::PUT_BACK, to))?;
+                .map_err(failed(texts::verb::put_back(), to))?;
             return Err(error);
         }
         // It stays when the old program still runs; the next replacement removes it.
@@ -186,7 +186,7 @@ impl Files for LocalFiles {
             return Ok(());
         }
         remove::may_remove(&self.layout, path)?;
-        remove_tree(path).map_err(failed(texts::verb::REMOVE, path))
+        remove_tree(path).map_err(failed(texts::verb::remove(), path))
     }
 
     fn extract_zip(&self, zip: &Path, dest: &Path) -> Result<Vec<String>, String> {
@@ -200,7 +200,7 @@ impl Files for LocalFiles {
 
     fn lock(&self) -> Result<Box<dyn LockGuard>, String> {
         let path = self.layout.lock_file();
-        let said = failed(texts::verb::OPEN, &path);
+        let said = failed(texts::verb::open(), &path);
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent).map_err(&said)?;
         }
@@ -214,7 +214,7 @@ impl Files for LocalFiles {
         match opened {
             Ok(file) => Ok(Box::new(Held(file))),
             Err(error) if error.raw_os_error() == Some(ERROR_SHARING_VIOLATION) => {
-                Err(texts::ANOTHER_ORDER.to_string())
+                Err(texts::another_order().to_string())
             }
             Err(error) => Err(said(error)),
         }

@@ -81,7 +81,7 @@ fn a_manifest_that_changes_one_value_is_not_the_same() {
 
 #[test]
 fn a_bad_id_is_refused() {
-    refused("/id", &json!("Spec"), "«Spec»");
+    refused("/id", &json!("Spec"), "“Spec”");
     refused("/id", &json!("bin"), "id");
 }
 

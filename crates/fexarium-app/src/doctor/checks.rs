@@ -102,7 +102,7 @@ impl Services {
         let entry = self.path_entry();
         if !has_entry(self.ports.user_path.read()?.as_ref(), &entry) {
             let fix = Change::AddToPath { entry: entry.text };
-            found.push(finding(texts::NOT_ON_PATH.to_string(), Some(fix)));
+            found.push(finding(texts::not_on_path().to_string(), Some(fix)));
         }
         Ok(())
     }

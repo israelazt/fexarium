@@ -188,7 +188,7 @@ fn an_elevated_or_second_order_is_refused() {
     assert!(install(&rig, "app").unwrap_err().contains("administrador"));
     rig.world.borrow_mut().elevated = false;
     rig.world.borrow_mut().locked = true;
-    assert!(install(&rig, "app").unwrap_err().contains("en marcha"));
+    assert!(install(&rig, "app").unwrap_err().contains("en ejecución"));
 }
 
 #[test]

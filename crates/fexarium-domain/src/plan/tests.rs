@@ -280,7 +280,7 @@ fn there_is_no_rollback_without_a_good_previous_version() {
     let alone = state_with(&["1.0.0"]);
     assert!(why(rollback(&alone, &app("1.0.0"))).contains("anterior"));
     let two = state_with(&["1.0.0", "2.0.0"]);
-    assert!(why(rollback(&two, &app("1.5.0"))).contains("no se vuelve atrás"));
+    assert!(why(rollback(&two, &app("1.5.0"))).contains("no se puede volver atrás"));
     assert!(why(rollback(&State::default(), &app("1.0.0"))).contains("no está instalada"));
 }
 

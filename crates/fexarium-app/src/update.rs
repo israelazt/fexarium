@@ -34,7 +34,7 @@ impl Services {
             None => everything(&self.state()?),
         };
         if ids.is_empty() {
-            return Ok(Outcome::NothingToDo(texts::NOTHING_INSTALLED.to_string()));
+            return Ok(Outcome::NothingToDo(texts::nothing_installed().to_string()));
         }
         if check {
             return self.check_updates(&ids);

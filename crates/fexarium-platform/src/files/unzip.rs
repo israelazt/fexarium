@@ -25,7 +25,7 @@ fn open(zip: &Path) -> Result<ZipArchive<File>, String> {
 /// The names and the sizes the zip declares are all acceptable.
 fn check(zip: &Path, archive: &mut ZipArchive<File>) -> Result<(), String> {
     if archive.len() > MOST_ENTRIES {
-        return Err(broken(zip, texts::ZIP_TOO_BIG));
+        return Err(broken(zip, texts::zip_too_big()));
     }
     let mut total = 0u64;
     for index in 0..archive.len() {
@@ -37,7 +37,7 @@ fn check(zip: &Path, archive: &mut ZipArchive<File>) -> Result<(), String> {
         total = total.saturating_add(entry.size());
     }
     if total > MOST_BYTES {
-        return Err(broken(zip, texts::ZIP_TOO_BIG));
+        return Err(broken(zip, texts::zip_too_big()));
     }
     Ok(())
 }
@@ -80,7 +80,7 @@ fn write(from: &mut impl Read, target: &Path, most: u64) -> Result<u64, String> 
     let mut file = File::create_new(target).map_err(said)?;
     let copied = io::copy(&mut from.take(most + 1), &mut file).map_err(said)?;
     if copied > most {
-        return Err(texts::ZIP_TOO_BIG.to_string());
+        return Err(texts::zip_too_big().to_string());
     }
     Ok(copied)
 }

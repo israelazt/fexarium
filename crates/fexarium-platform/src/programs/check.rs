@@ -57,7 +57,7 @@ pub fn run(
     timeout: Duration,
 ) -> Result<CheckOutput, String> {
     let shown = exe.to_string_lossy();
-    let failed = |e: io::Error| texts::io_failed(texts::verb::RUN, &shown, &e.to_string());
+    let failed = |e: io::Error| texts::io_failed(texts::verb::run(), &shown, &e.to_string());
     let mut child = Command::new(exe)
         .args(args)
         .current_dir(workdir)

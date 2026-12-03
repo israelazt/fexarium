@@ -53,7 +53,7 @@ pub enum Command {
     Help,
 }
 
-pub use fexarium_domain::texts::HELP;
+pub use fexarium_domain::texts::help;
 
 /// The line the install contract checks (`check` in `fexarium.json`).
 pub fn version_line() -> String {
@@ -232,7 +232,7 @@ fn own(rest: &[&str]) -> Result<Command, String> {
                 close: words.has("--close"),
             })
         }
-        _ => Err(texts::SELF_NEEDS_A_WORD.to_string()),
+        _ => Err(texts::self_needs_a_word().to_string()),
     }
 }
 
@@ -338,7 +338,10 @@ mod tests {
             "--version",
             "help",
         ] {
-            assert!(HELP.contains(&format!("fexarium {order}")), "{order}");
+            assert!(
+                super::help().contains(&format!("fexarium {order}")),
+                "{order}"
+            );
         }
     }
 }

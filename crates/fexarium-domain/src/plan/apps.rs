@@ -291,7 +291,7 @@ fn unlink(app: &InstalledApp) -> Vec<Change> {
 
 pub fn plan_uninstall(state: &State, id: &str, purge: bool) -> Result<Plan, Refusal> {
     if id == OWN_ID {
-        return refuse(texts::USE_SELF_UNINSTALL.to_string());
+        return refuse(texts::use_self_uninstall().to_string());
     }
     let app = installed(state, id)?;
     let data = if purge {

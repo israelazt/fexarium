@@ -31,7 +31,7 @@ pub fn recycle(path: &Path) -> Result<(), String> {
     let code = unsafe { SHFileOperationW(&mut operation) };
     if code != 0 || operation.fAnyOperationsAborted.as_bool() {
         return Err(texts::io_failed(
-            texts::verb::RECYCLE,
+            texts::verb::recycle(),
             &shown,
             &code.to_string(),
         ));

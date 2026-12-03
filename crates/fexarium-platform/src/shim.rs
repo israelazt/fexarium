@@ -17,7 +17,7 @@ use fexarium_domain::texts;
 pub fn own_shim_file() -> Result<PathBuf, String> {
     std::env::current_exe()
         .map(|exe| exe.with_extension("shim"))
-        .map_err(|e| texts::system_failed(texts::verb::ASK_OWN_PROGRAM, &e.to_string()))
+        .map_err(|e| texts::system_failed(texts::verb::ask_own_program(), &e.to_string()))
 }
 
 /// The command line exactly as it was given to this process.
@@ -34,7 +34,7 @@ pub fn own_command_line() -> String {
 /// and folder. For a console program, waits and returns its code; this process ignores
 /// `Ctrl+C` so that the program decides what it means. A window program is left running.
 pub fn launch(target: &str, tail: &str, kind: Subsystem) -> Result<i32, String> {
-    let failed = |e: std::io::Error| texts::io_failed(texts::verb::RUN, target, &e.to_string());
+    let failed = |e: std::io::Error| texts::io_failed(texts::verb::run(), target, &e.to_string());
     let mut command = Command::new(target);
     if !tail.is_empty() {
         command.raw_arg(tail);

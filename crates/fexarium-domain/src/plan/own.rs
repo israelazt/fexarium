@@ -91,7 +91,7 @@ pub fn plan_self_uninstall(state: &State, all: bool) -> Result<Plan, Refusal> {
         return Err(Refusal(texts::apps_still_installed(&others)));
     }
     let Some(app) = state.find(OWN_ID) else {
-        return Err(Refusal(texts::NOT_SELF_INSTALLED.to_string()));
+        return Err(Refusal(texts::not_self_installed().to_string()));
     };
     let mut after = state.clone();
     after.remove(OWN_ID);

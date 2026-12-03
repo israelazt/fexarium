@@ -66,7 +66,7 @@ pub fn from(folder: &Path) -> Result<Vec<Running>, String> {
     // Windows names a program by its real folder, without the links on the way.
     let real = long_form(folder);
     let ids = process_ids()
-        .map_err(|e| texts::system_failed(texts::verb::SEE_PROGRAMS, &e.to_string()))?;
+        .map_err(|e| texts::system_failed(texts::verb::see_programs(), &e.to_string()))?;
     let mut name = vec![0u16; LONGEST];
     Ok(ids
         .into_iter()

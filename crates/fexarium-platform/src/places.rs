@@ -52,7 +52,11 @@ pub fn real_places() -> Result<Places, String> {
 /// Everything inside `dir`, which is created.
 pub fn sandbox_places(dir: &Path) -> Result<Places, String> {
     let failed = |e: std::io::Error| {
-        texts::io_failed(texts::verb::CREATE, &dir.to_string_lossy(), &e.to_string())
+        texts::io_failed(
+            texts::verb::create(),
+            &dir.to_string_lossy(),
+            &e.to_string(),
+        )
     };
     fs::create_dir_all(dir).map_err(failed)?;
     let dir = long_form(&std::path::absolute(dir).map_err(failed)?);

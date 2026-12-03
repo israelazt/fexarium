@@ -142,7 +142,7 @@ fn the_lock_is_exclusive() {
     let files = LocalFiles::new(scratch.layout());
     let held = files.lock().unwrap();
     let error = files.lock().err().unwrap();
-    assert!(error.contains("en marcha"), "{error}");
+    assert!(error.contains("en ejecución"), "{error}");
     drop(held);
     assert!(files.lock().is_ok());
 }

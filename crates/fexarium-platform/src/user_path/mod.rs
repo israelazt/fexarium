@@ -90,7 +90,7 @@ impl RegistryUserPath {
         if status == ERROR_SUCCESS {
             Ok(Key(key))
         } else {
-            Err(self.failed(texts::verb::OPEN, status.0))
+            Err(self.failed(texts::verb::open(), status.0))
         }
     }
 }
@@ -121,7 +121,7 @@ impl UserPath for RegistryUserPath {
         if status == ERROR_SUCCESS {
             Ok(())
         } else {
-            Err(self.failed(texts::verb::WRITE, status.0))
+            Err(self.failed(texts::verb::write(), status.0))
         }
     }
 
@@ -145,7 +145,7 @@ impl UserPath for RegistryUserPath {
             )
         };
         if sent.0 == 0 {
-            Err(texts::NOT_ANNOUNCED.to_string())
+            Err(texts::not_announced().to_string())
         } else {
             Ok(())
         }
