@@ -242,3 +242,22 @@ pub fn updated(id: &str, version: &str) -> String {
 pub fn rolled_back(id: &str, version: &str) -> String {
     format!("{id} vuelve a {version}")
 }
+
+pub const SELF_INSTALL_FROM_INSIDE: &str =
+    "self install se ejecuta desde fuera de la carpeta de fexarium; para ponerte al día usa fexarium update fexarium";
+pub const PACKAGE_WITHOUT_MANIFEST: &str =
+    "junto al programa no está fexarium.json: descomprime el paquete entero";
+pub const SELF_UNINSTALLED: &str = "Fexarium desinstalado";
+pub const OPEN_A_NEW_TERMINAL: &str = "Abre una terminal nueva para usar la orden fexarium";
+
+pub fn uninstalled(id: &str) -> String {
+    format!("{id} desinstalada")
+}
+
+pub fn left_in_temp(folder: &str) -> String {
+    format!("El programa en marcha quedó en {folder}: Windows no deja borrarlo mientras corre")
+}
+
+pub fn left_behind(path: &str, why: &str) -> String {
+    format!("Queda {path} ({why}): bórralo a mano")
+}

@@ -10,10 +10,12 @@ pub mod install;
 pub mod open_apps;
 pub mod outcome;
 pub mod resolve;
+pub mod self_install;
 pub mod services;
 pub mod stage;
 #[cfg(test)]
 mod testing;
+pub mod uninstall;
 pub mod update;
 
 pub use command::{version_line, Command, HELP};

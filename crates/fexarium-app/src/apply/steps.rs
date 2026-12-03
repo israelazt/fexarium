@@ -8,7 +8,7 @@ use fexarium_domain::names;
 use fexarium_domain::plan::{Change, Plan};
 use fexarium_domain::ports::ShortcutSpec;
 use fexarium_domain::shim::{ShimFile, Subsystem};
-use fexarium_domain::state::State;
+use fexarium_domain::state::{InstalledApp, State};
 use fexarium_domain::texts;
 use fexarium_domain::user_path::{path_with, path_without, PathValue};
 use fexarium_domain::version::Version;
@@ -163,14 +163,20 @@ impl Applier<'_> {
         journal: &mut Vec<Undo>,
     ) -> Result<(), String> {
         let files = &self.services.ports.files;
-        files.create_dir(folder)?;
         let name = exe.file_name().ok_or("sin nombre")?;
         let to = folder.join(name);
         journal.push(Undo::Rename {
             from: exe.to_path_buf(),
             to: to.clone(),
         });
-        files.rename(exe, &to)
+        // Where it cannot be moved (another drive) it stays, and is named at the end.
+        let moved = files
+            .create_dir(folder)
+            .and_then(|()| files.rename(exe, &to));
+        if let Err(error) = moved {
+            self.services.warn(&error);
+        }
+        Ok(())
     }
 
     fn write_shortcut(
@@ -275,6 +281,28 @@ impl crate::services::Services {
             workdir: self.layout.current(id),
             description: description.to_string(),
         })
+    }
+
+    /// Whether every command of the app has its shim, saying what the state says.
+    pub fn shims_are_right(&self, app: &InstalledApp) -> bool {
+        app.manifest
+            .commands
+            .iter()
+            .all(|c| self.shim_is_right(app, &c.name, &c.path))
+    }
+
+    pub fn shim_is_right(&self, app: &InstalledApp, command: &str, target: &str) -> bool {
+        let text = self.ports.files.read_text(&self.layout.shim_file(command));
+        let found = text.ok().flatten().and_then(|t| ShimFile::parse(&t));
+        let wanted = self.through_current(&app.id, target);
+        self.ports.files.exists(&self.layout.shim_exe(command))
+            && found.zip(wanted.ok()).is_some_and(|(shim, wanted)| {
+                std::path::Path::new(&shim.target) == wanted
+                    && app
+                        .commands
+                        .iter()
+                        .any(|c| c.name == command && c.kind == shim.kind)
+            })
     }
 
     /// Whether the text of a `.shim` leads into the folder of the app.
