@@ -40,3 +40,7 @@ pub fn unexpected_redirect(repository: &str, location: &str) -> String {
 pub fn bad_sha256_file(name: &str) -> String {
     format!("el .sha256 publicado no es una línea válida para {name}")
 }
+
+pub fn bad_state(why: &str) -> String {
+    format!("cli\\installed.json no se entiende ({why}): no se toca nada")
+}
