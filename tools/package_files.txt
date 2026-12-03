@@ -1,0 +1,6 @@
+fexarium.exe
+fexarium-shim.exe
+fexarium.json
+LICENSE
+THIRD_PARTY.md
+README.md

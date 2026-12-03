@@ -9,6 +9,7 @@ use crate::status::StatusService;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Command {
     Status { json: bool },
+    Version,
     Help,
 }
 
@@ -23,6 +24,7 @@ pub const HELP: &str = "Fexarium: Instala y actualiza las apps de la familia Fex
 
 Uso:
   fexarium status [--json]   Comprueba que la app funciona
+  fexarium --version         Escribe la versión
   fexarium help              Esta ayuda
 ";
 
@@ -32,6 +34,10 @@ impl Command {
         let mut args = args.iter().map(AsRef::as_ref);
         match args.next() {
             None | Some("help" | "--help" | "-h") => Ok(Self::Help),
+            Some("--version") => match args.next() {
+                None => Ok(Self::Version),
+                Some(other) => Err(format!("opción desconocida: {other}")),
+            },
             Some("status") => {
                 let mut json = false;
                 for arg in args {
@@ -53,6 +59,10 @@ impl Command {
                 text: HELP.to_string(),
                 ok: true,
             },
+            Self::Version => Output {
+                text: version_line(),
+                ok: true,
+            },
             Self::Status { json } => {
                 let report = status.check();
                 Output {
@@ -66,6 +76,11 @@ impl Command {
             }
         }
     }
+}
+
+/// The line the install contract checks (`check` in `fexarium.json`).
+fn version_line() -> String {
+    format!("fexarium {}", env!("CARGO_PKG_VERSION"))
 }
 
 #[cfg(test)]
@@ -89,6 +104,17 @@ mod tests {
         assert!(Command::parse(&["status", "--fast"])
             .unwrap_err()
             .contains("--fast"));
+    }
+
+    #[test]
+    fn version_writes_the_line_the_install_contract_expects() {
+        let command = Command::parse(&["--version"]).unwrap();
+        let out = command.run(&StatusService::new(FakeClock::ticking(1)));
+        let expected = format!("fexarium {}", env!("CARGO_PKG_VERSION"));
+        assert_eq!((out.ok, out.text), (true, expected));
+        assert!(Command::parse(&["--version", "--json"])
+            .unwrap_err()
+            .contains("--json"));
     }
 
     #[test]

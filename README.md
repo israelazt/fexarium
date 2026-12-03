@@ -16,6 +16,7 @@ Antes de cada commit: `powershell -File tools/check.ps1` (formato, clippy sin av
 | Orden | Hace |
 |---|---|
 | `fexarium status [--json]` | Ejemplo: dice que la app funciona y cuánto tardó |
+| `fexarium --version` | Escribe la versión |
 | `fexarium help` | La ayuda |
 
 ## Arquitectura

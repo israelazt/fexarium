@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "fexarium"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "fexarium-app",
  "fexarium-domain",
@@ -13,14 +13,14 @@ dependencies = [
 
 [[package]]
 name = "fexarium-app"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "fexarium-domain",
 ]
 
 [[package]]
 name = "fexarium-domain"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -28,7 +28,7 @@ dependencies = [
 
 [[package]]
 name = "fexarium-platform"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "fexarium-domain",
  "windows",
@@ -36,7 +36,7 @@ dependencies = [
 
 [[package]]
 name = "fexarium-shim"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "fexarium-domain",
  "fexarium-platform",

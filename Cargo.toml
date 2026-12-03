@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/fexarium-domain", "crates/fexarium-platform", "crates/fexarium-app", "apps/fexarium", "apps/fexarium-shim"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.0.1"
 edition = "2021"
 license = "MIT"
 

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "fexarium",
+  "name": "Fexarium",
+  "description": "Instala y actualiza las apps de la familia Fexarium",
+  "version": "0.0.1",
+  "repository": "israelazt/fexarium",
+  "license": "MIT",
+  "targets": {
+    "windows-x86_64": {
+      "asset": "fexarium-{version}-windows-x86_64.zip",
+      "entry": "fexarium.exe",
+      "min_os_build": 19041
+    }
+  },
+  "commands": [ { "name": "fexarium", "path": "fexarium.exe" } ],
+  "shortcuts": [],
+  "data_dirs": [],
+  "check": { "args": ["--version"], "expect_prefix": "fexarium " }
+}
