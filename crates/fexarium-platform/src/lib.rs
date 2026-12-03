@@ -6,6 +6,10 @@
 mod clock;
 #[cfg(windows)]
 mod files;
+#[cfg(windows)]
+mod handle;
+#[cfg(windows)]
+mod links;
 mod log_console;
 #[cfg(all(windows, test))]
 mod scratch;
@@ -19,6 +23,8 @@ mod wide;
 pub use clock::SystemClock;
 #[cfg(windows)]
 pub use files::LocalFiles;
+#[cfg(windows)]
+pub use links::WindowsLinks;
 pub use log_console::install_stderr_log;
 #[cfg(windows)]
 pub use web::WinHttpWeb;

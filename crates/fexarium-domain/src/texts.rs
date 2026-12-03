@@ -348,3 +348,7 @@ pub fn bad_zip(zip: &str, why: &str) -> String {
 pub fn dangerous_name(name: &str) -> String {
     format!("el zip trae un nombre peligroso: «{name}»")
 }
+
+pub fn not_a_link(path: &str) -> String {
+    format!("{path} no es un enlace: no lo toco")
+}

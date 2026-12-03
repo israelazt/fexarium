@@ -23,8 +23,8 @@ use fexarium_domain::ports::{Files, LockGuard};
 use fexarium_domain::texts;
 
 use crate::wide::wide;
-pub(crate) use remove::remove_tree;
-use retry::retrying;
+pub(crate) use remove::{is_reparse, remove_tree};
+pub(crate) use retry::retrying;
 
 const ERROR_SHARING_VIOLATION: i32 = 32;
 
