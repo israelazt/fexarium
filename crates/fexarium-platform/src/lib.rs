@@ -11,10 +11,13 @@ mod handle;
 #[cfg(windows)]
 mod links;
 mod log_console;
+mod log_file;
 #[cfg(windows)]
 mod machine;
 #[cfg(windows)]
 mod paths;
+#[cfg(windows)]
+mod places;
 #[cfg(windows)]
 mod programs;
 #[cfg(windows)]
@@ -23,6 +26,8 @@ mod registry;
 mod scratch;
 #[cfg(windows)]
 mod sha256;
+#[cfg(windows)]
+mod shim;
 #[cfg(windows)]
 mod user_path;
 #[cfg(windows)]
@@ -36,10 +41,15 @@ pub use files::LocalFiles;
 #[cfg(windows)]
 pub use links::WindowsLinks;
 pub use log_console::install_stderr_log;
+pub use log_file::install_file_log;
 #[cfg(windows)]
 pub use machine::WindowsMachine;
 #[cfg(windows)]
+pub use places::{real_places, sandbox_places};
+#[cfg(windows)]
 pub use programs::WindowsPrograms;
+#[cfg(windows)]
+pub use shim::{launch, own_command_line, own_shim_file};
 #[cfg(windows)]
 pub use user_path::RegistryUserPath;
 #[cfg(windows)]

@@ -369,3 +369,9 @@ pub fn system_failed(what: &str, why: &str) -> String {
 pub fn check_too_long(seconds: u64) -> String {
     format!("el check no respondió en {seconds} s")
 }
+
+pub const SHIM_ONLY_ON_WINDOWS: &str = "fexarium-shim solo funciona en Windows";
+
+pub fn shim_failed(target: &str) -> String {
+    format!("fexarium-shim: no encuentro {target}; ejecuta fexarium doctor --fix")
+}

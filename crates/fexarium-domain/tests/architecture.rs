@@ -172,7 +172,11 @@ fn no_source_file_is_too_big() {
 
 /// Where the program may print straight to the console, and why. Every other
 /// message goes through the log (`log_info!`, `log_warn!`, `log_error!`).
-const PRINT_EXCEPTIONS: [(&str, &str); 2] = [
+const PRINT_EXCEPTIONS: [(&str, &str); 3] = [
+    (
+        "apps/fexarium-shim/src/main.rs",
+        "the shim has no log: its one failure goes to the standard error stream",
+    ),
     (
         "apps/fexarium/src/main.rs",
         "the output of an order is the program's output: it goes to the standard output",

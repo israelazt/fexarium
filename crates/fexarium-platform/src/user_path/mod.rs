@@ -40,6 +40,11 @@ impl RegistryUserPath {
         }
     }
 
+    /// The `PATH` of the sandbox (decision D11).
+    pub fn sandbox() -> Self {
+        Self::scratch(r"Software\FexariumTest\Sandbox", "Path")
+    }
+
     /// A value of a scratch branch: nobody is told when it changes.
     pub fn scratch(subkey: &str, value: &str) -> Self {
         Self {
