@@ -49,6 +49,7 @@ impl Rig {
                 text: format!("a;{}", layout.path_entry_text()),
             });
             w.os_build = 26200;
+            w.locale = "es-MX".into();
             w.pages.insert(urls::catalog(), catalog_page());
             w.now_unix = 1_000_000;
         }

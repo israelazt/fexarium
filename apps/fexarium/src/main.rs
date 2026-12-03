@@ -6,7 +6,7 @@
 #[cfg_attr(not(windows), path = "os/other.rs")]
 mod os;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use fexarium_app::Command;
 
@@ -15,8 +15,16 @@ const SANDBOX: &str = "FEXARIUM_SANDBOX";
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    let sandbox = std::env::var_os(SANDBOX)
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from);
+    // Before anything is said, wrong arguments included. The version is the same in
+    // every language and is answered without looking at the disk.
+    if args != ["--version"] {
+        os::choose_language(sandbox.as_deref());
+    }
     match Command::parse(&args) {
-        Ok(command) => std::process::exit(carry_out(&command)),
+        Ok(command) => std::process::exit(carry_out(&command, sandbox.as_deref())),
         Err(error) => {
             eprintln!("{error}");
             std::process::exit(2);
@@ -25,21 +33,18 @@ fn main() {
 }
 
 /// Prints what the order returns; the code to leave with.
-fn carry_out(command: &Command) -> i32 {
+fn carry_out(command: &Command, sandbox: Option<&Path>) -> i32 {
     if let Some(answer) = command.fixed_answer() {
         println!("{answer}");
         return 0;
     }
-    let sandbox = std::env::var_os(SANDBOX)
-        .filter(|v| !v.is_empty())
-        .map(PathBuf::from);
-    if let Some(folder) = &sandbox {
+    if let Some(folder) = sandbox {
         eprintln!(
             "{}",
             fexarium_domain::texts::in_sandbox(&folder.display().to_string())
         );
     }
-    let services = match os::services(sandbox.as_deref()) {
+    let services = match os::services(sandbox) {
         Ok(services) => services,
         Err(error) => {
             eprintln!("{error}");

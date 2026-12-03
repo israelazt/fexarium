@@ -41,6 +41,7 @@ pub struct World {
     pub checked: Vec<PathBuf>,
 
     pub os_build: u32,
+    pub locale: String,
     pub elevated: bool,
     pub now_unix: u64,
     pub locked: bool,

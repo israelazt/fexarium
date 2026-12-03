@@ -91,6 +91,10 @@ impl Machine for FakeMachine {
     fn is_elevated(&self) -> Result<bool, String> {
         Ok(self.0.borrow().elevated)
     }
+
+    fn locale(&self) -> Result<String, String> {
+        Ok(self.0.borrow().locale.clone())
+    }
 }
 
 /// A clock that moves `step_ms` every time it is read, and jumps when waited on.

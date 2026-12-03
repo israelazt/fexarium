@@ -1,6 +1,7 @@
 //! What the user asks for on the command line. Reading the arguments is a decision, so it
 //! is here and tested, not in `main`.
 
+use fexarium_domain::settings::Choice;
 use fexarium_domain::target::{Source, Target};
 use fexarium_domain::texts;
 
@@ -42,6 +43,10 @@ pub enum Command {
     Doctor {
         fix: bool,
         json: bool,
+    },
+    /// Says the language in use, or chooses it.
+    Language {
+        choice: Option<Choice>,
     },
     SelfInstall,
     SelfUninstall {
@@ -129,6 +134,7 @@ impl Command {
             "install" | "uninstall" | "update" | "rollback" => change(order, rest),
             "list" | "search" | "info" | "doctor" => read(order, rest),
             "self" => own(rest),
+            "language" => language(rest),
             "--version" => Words::read(rest, &[], 0).map(|_| Self::Version),
             "help" | "--help" | "-h" => Words::read(rest, &[], 0).map(|_| Self::Help),
             other => Err(texts::unknown_order(other)),
@@ -220,6 +226,17 @@ fn read(order: &str, rest: &[&str]) -> Result<Command, String> {
     })
 }
 
+/// `language`, alone or with the one wanted.
+fn language(rest: &[&str]) -> Result<Command, String> {
+    let words = Words::read(rest, &[], 1)?;
+    let choice = words
+        .names
+        .first()
+        .map(|word| Choice::parse(word).ok_or_else(|| texts::unknown_language(word)))
+        .transpose()?;
+    Ok(Command::Language { choice })
+}
+
 /// `self install` and `self uninstall`.
 fn own(rest: &[&str]) -> Result<Command, String> {
     match rest.split_first() {
@@ -245,6 +262,17 @@ mod tests {
     fn parse(line: &str) -> Result<Command, String> {
         let words: Vec<&str> = line.split_whitespace().collect();
         Command::parse(&words)
+    }
+
+    #[test]
+    fn language_takes_a_code_auto_or_nothing() {
+        assert_eq!(parse("language"), Ok(Command::Language { choice: None }));
+        let auto = Command::Language {
+            choice: Some(Choice::Auto),
+        };
+        assert_eq!(parse("language auto"), Ok(auto));
+        assert!(parse("language fr").unwrap_err().contains("fr"));
+        assert!(parse("language es en").is_err());
     }
 
     #[test]
@@ -336,6 +364,7 @@ mod tests {
             "self install",
             "self uninstall",
             "--version",
+            "language",
             "help",
         ] {
             assert!(

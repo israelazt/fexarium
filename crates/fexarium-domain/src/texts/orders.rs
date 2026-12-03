@@ -60,6 +60,9 @@ phrases! {
     unknown_order(order: &str) =>
         "comando desconocido: {order} (fexarium help muestra la lista)",
         "unknown command: {order} (fexarium help lists them)";
+    unknown_language(word: &str) =>
+        "idioma desconocido: “{word}” (es, en o auto)",
+        "unknown language: “{word}” (es, en or auto)";
     unknown_option(option: &str) =>
         "opción desconocida: {option}",
         "unknown option: {option}";

@@ -6,6 +6,18 @@ use fexarium_app::{Host, Ports, Services};
 use fexarium_domain::layout::Layout;
 use fexarium_platform as platform;
 
+/// Speaks the language the user chose, or the one of Windows. Where the places cannot
+/// be found, `services` says why a moment later.
+pub fn choose_language(sandbox: Option<&Path>) {
+    let places = match sandbox {
+        Some(folder) => platform::sandbox_places(folder),
+        None => platform::real_places(),
+    };
+    if let Ok(places) = places {
+        platform::choose_language(&Layout::new(places).settings_file());
+    }
+}
+
 /// With `sandbox`, nothing outside that folder and the scratch branch of the registry
 /// is touched.
 pub fn services(sandbox: Option<&Path>) -> Result<Services, String> {

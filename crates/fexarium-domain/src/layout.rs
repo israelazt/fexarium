@@ -82,6 +82,11 @@ impl Layout {
         self.cli().join("installed.json")
     }
 
+    /// What the user chose, such as the language.
+    pub fn settings_file(&self) -> PathBuf {
+        self.cli().join("settings.json")
+    }
+
     pub fn catalog_cache(&self) -> PathBuf {
         self.cli().join("catalog.json")
     }
@@ -147,6 +152,12 @@ impl Layout {
     }
 }
 
+/// The settings, seen from a `.shim` file: it is in `bin`, next to `cli`.
+pub fn settings_beside(shim_file: &Path) -> Option<PathBuf> {
+    let root = shim_file.parent()?.parent()?;
+    Some(root.join("cli").join("settings.json"))
+}
+
 /// The relative path of a version folder, as `pending_removal` writes it.
 pub fn relative_version(id: &str, version: Version) -> String {
     format!(r"apps\{id}\{version}")
@@ -186,6 +197,7 @@ mod tests {
             l.shim_file("a"),
             l.cli(),
             l.state_file(),
+            l.settings_file(),
             l.catalog_cache(),
             l.downloads(),
             l.log_file(),
@@ -222,6 +234,12 @@ mod tests {
         assert_eq!(real.path_entry_text(), r"%LOCALAPPDATA%\Fexarium\bin");
         let sandbox = layout(None);
         assert_eq!(sandbox.path_entry_text(), sandbox.bin().to_string_lossy());
+    }
+
+    #[test]
+    fn a_shim_finds_the_settings_next_to_its_folder() {
+        let l = layout(None);
+        assert_eq!(settings_beside(&l.shim_file("a")), Some(l.settings_file()));
     }
 
     #[test]

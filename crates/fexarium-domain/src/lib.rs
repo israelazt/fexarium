@@ -12,6 +12,7 @@ pub mod names;
 pub mod plan;
 pub mod ports;
 pub mod release;
+pub mod settings;
 pub mod shim;
 pub mod state;
 pub mod target;

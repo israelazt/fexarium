@@ -147,6 +147,8 @@ pub trait Programs {
 pub trait Machine {
     fn os_build(&self) -> Result<u32, String>;
     fn is_elevated(&self) -> Result<bool, String>;
+    /// The regional locale of the user, such as `es-MX`.
+    fn locale(&self) -> Result<String, String>;
 }
 
 /// What the user should see while an order works; not part of its result.

@@ -9,6 +9,8 @@ mod files;
 #[cfg(windows)]
 mod handle;
 #[cfg(windows)]
+mod language;
+#[cfg(windows)]
 mod links;
 mod log_file;
 #[cfg(windows)]
@@ -38,6 +40,8 @@ mod wide;
 pub use clock::SystemClock;
 #[cfg(windows)]
 pub use files::LocalFiles;
+#[cfg(windows)]
+pub use language::choose_language;
 #[cfg(windows)]
 pub use links::WindowsLinks;
 pub use log_file::install_file_log;

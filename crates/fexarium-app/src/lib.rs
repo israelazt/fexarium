@@ -8,6 +8,7 @@ pub mod apply;
 pub mod command;
 pub mod doctor;
 pub mod install;
+pub mod language;
 pub mod open_apps;
 pub mod outcome;
 pub mod queries;

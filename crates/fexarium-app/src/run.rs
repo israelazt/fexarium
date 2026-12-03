@@ -36,6 +36,7 @@ impl Services {
             Command::Search { text, .. } => self.search(text),
             Command::Info { app, .. } => self.info(app),
             Command::Doctor { fix, .. } => self.doctor(*fix),
+            Command::Language { choice } => self.language(*choice),
             Command::SelfInstall => self.self_install(),
             Command::SelfUninstall { all, purge, close } => {
                 self.self_uninstall(*all, *purge, *close)

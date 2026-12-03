@@ -4,7 +4,7 @@ use std::ffi::c_void;
 
 use windows::Win32::Foundation::HANDLE;
 use windows::Win32::Security::{GetTokenInformation, TokenElevation, TOKEN_ELEVATION, TOKEN_QUERY};
-use windows::Win32::System::Registry::HKEY_LOCAL_MACHINE;
+use windows::Win32::System::Registry::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
 use windows::Win32::System::Threading::{GetCurrentProcess, OpenProcessToken};
 
 use fexarium_domain::ports::Machine;
@@ -13,6 +13,7 @@ use fexarium_domain::texts;
 use crate::handle::Owned;
 use crate::registry::read_text;
 
+const INTERNATIONAL: &str = r"Control Panel\International";
 const CURRENT_VERSION: &str = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
 
 #[derive(Debug, Default, Clone, Copy)]
@@ -50,6 +51,11 @@ impl Machine for WindowsMachine {
             .ok_or_else(|| texts::no_os_build().to_string())
     }
 
+    fn locale(&self) -> Result<String, String> {
+        let found = read_text(HKEY_CURRENT_USER, INTERNATIONAL, "LocaleName")?;
+        Ok(found.map(|t| t.text).unwrap_or_default())
+    }
+
     fn is_elevated(&self) -> Result<bool, String> {
         elevation().map_err(|e| texts::system_failed(texts::verb::ask_elevation(), &e.to_string()))
     }
@@ -63,5 +69,6 @@ mod tests {
     fn os_build_is_at_least_19041_here() {
         assert!(WindowsMachine.os_build().unwrap() >= 19041);
         assert!(WindowsMachine.is_elevated().is_ok());
+        assert!(WindowsMachine.locale().unwrap().contains('-'));
     }
 }

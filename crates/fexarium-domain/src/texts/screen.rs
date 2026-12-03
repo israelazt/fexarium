@@ -1,5 +1,7 @@
 //! What the commands print: the help, their results and what `--dry-run` describes.
 
+use super::Language;
+
 words! {
     help =>
 "Fexarium: instala y actualiza las apps de la familia Fexarium
@@ -13,6 +15,7 @@ Uso:
   fexarium search [<texto>] [--json]                       Busca en el catálogo
   fexarium info <app> [--json]                             Qué es una app
   fexarium doctor [--fix] [--json]                         Revisa lo instalado
+  fexarium language [es|en|auto]                           El idioma de los mensajes
   fexarium self install                                    Instala fexarium (lo hace install.ps1)
   fexarium self uninstall [--all] [--purge] [--close]      Quita fexarium
   fexarium --version                                       Muestra la versión
@@ -32,6 +35,7 @@ Usage:
   fexarium search [<text>] [--json]                        Searches the catalog
   fexarium info <app> [--json]                             What an app is
   fexarium doctor [--fix] [--json]                         Checks what is installed
+  fexarium language [es|en|auto]                           The language of the messages
   fexarium self install                                    Installs fexarium (install.ps1 does it)
   fexarium self uninstall [--all] [--purge] [--close]      Removes fexarium
   fexarium --version                                       Prints the version
@@ -57,6 +61,25 @@ Usage:
     shortcuts_label => "Accesos directos", "Shortcuts";
     data_label => "Datos", "Data";
     will_save_state => "Guardar lo instalado", "Save what is installed";
+}
+
+/// Said in the language it is about, which may have just been chosen.
+pub fn language_in_use(language: Language, chosen: bool) -> String {
+    match (language, chosen) {
+        (Language::Es, true) => {
+            "Idioma: español latino (es), elegido por ti. fexarium language auto vuelve a seguir a Windows"
+        }
+        (Language::Es, false) => {
+            "Idioma: español latino (es), el de Windows. Fíjalo con fexarium language es|en"
+        }
+        (Language::En, true) => {
+            "Language: English (en), chosen by you. fexarium language auto follows Windows again"
+        }
+        (Language::En, false) => {
+            "Language: English (en), the one of Windows. Set it with fexarium language es|en"
+        }
+    }
+    .to_string()
 }
 
 phrases! {

@@ -2,7 +2,7 @@
 //! contract with the scripts that read them.
 
 use fexarium_domain::plan::{Change, Plan};
-use fexarium_domain::texts;
+use fexarium_domain::texts::{self, Language};
 use serde::{Serialize, Serializer};
 use serde_json::{json, Value};
 
@@ -80,6 +80,11 @@ pub enum Outcome {
     Info(InfoView),
     Health(Vec<Finding>),
     Updates(Vec<UpdateRow>),
+    /// The language in use, and whether the user chose it.
+    Language {
+        language: Language,
+        chosen: bool,
+    },
 }
 
 impl Outcome {
@@ -97,6 +102,7 @@ impl Outcome {
             Self::Info(info) => info_text(info),
             Self::Health(findings) => rows_text(findings, texts::all_in_order(), finding_line),
             Self::Updates(rows) => rows_text(rows, texts::nothing_installed(), update_line),
+            Self::Language { language, chosen } => texts::language_in_use(*language, *chosen),
         }
     }
 
@@ -110,6 +116,9 @@ impl Outcome {
             Self::Info(info) => json!(info),
             Self::Health(findings) => json!({ "findings": findings }),
             Self::Updates(rows) => json!({ "updates": rows }),
+            Self::Language { language, chosen } => {
+                json!({ "language": language.code(), "chosen": chosen })
+            }
         };
         serde_json::to_string_pretty(&value).unwrap_or_default()
     }
