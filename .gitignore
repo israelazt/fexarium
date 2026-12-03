@@ -1,0 +1,11 @@
+target/
+dist/
+.idea/
+.vscode/
+.vs/
+Thumbs.db
+.DS_Store
+.claude/
+
+# Only the code is published.
+docs/

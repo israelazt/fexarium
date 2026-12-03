@@ -1,0 +1,18 @@
+[package]
+name = "fexarium-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+# The adapters of Fexarium: they implement the domain's ports. Windows code only
+# in #[cfg(windows)] modules; decoding of what the system returns is portable.
+[dependencies]
+fexarium-domain = { path = "../fexarium-domain" }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+] }
