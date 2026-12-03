@@ -11,6 +11,8 @@ mod handle;
 #[cfg(windows)]
 mod links;
 mod log_console;
+#[cfg(windows)]
+mod paths;
 #[cfg(all(windows, test))]
 mod scratch;
 #[cfg(windows)]

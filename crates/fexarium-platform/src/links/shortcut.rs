@@ -13,6 +13,7 @@ use windows::Win32::UI::Shell::{IShellLinkW, ShellLink, SLGP_RAWPATH};
 use fexarium_domain::ports::ShortcutSpec;
 use fexarium_domain::texts;
 
+use crate::paths::same_file;
 use crate::wide::wide;
 
 /// Characters of the longest target that is read back.
@@ -84,7 +85,8 @@ pub fn write(lnk: &Path, spec: &ShortcutSpec) -> Result<(), String> {
     }
     save(lnk, spec).map_err(|e| failed("escribir el acceso", lnk, e))?;
     match read(lnk)? {
-        Some(found) if found == spec.target => Ok(()),
+        // The shell may give a path back in its long form.
+        Some(found) if same_file(&found, &spec.target) => Ok(()),
         _ => Err(failed("escribir el acceso", lnk, "no quedó como se pidió")),
     }
 }

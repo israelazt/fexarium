@@ -12,7 +12,8 @@ impl Scratch {
         let folder = format!("fexarium prueba ñ {} {name}", std::process::id());
         let path = std::env::temp_dir().join(folder);
         std::fs::create_dir_all(&path).unwrap();
-        Self(path)
+        // The temporary folder may be written with short names; the tests compare paths.
+        Self(crate::paths::long_form(&path))
     }
 
     /// The places of fexarium inside this folder.
