@@ -11,9 +11,6 @@ One command to install, update, roll back and remove the Fexarium family of apps
 - **Leaves no surprises.** One entry in your `Path`, one Start menu folder, one folder of programs, and a command that removes them.
 
 > [!NOTE]
-> There is no published release yet: the install line below starts working with the first one. Until then, [build it from source](#build-from-source).
-
-> [!NOTE]
 > The program's own messages and help are currently in Spanish.
 
 ## Install
