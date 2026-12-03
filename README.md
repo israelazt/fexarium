@@ -52,7 +52,7 @@ fexarium update                 # bring every app, and fexarium itself, up to da
 | `--dry-run` | `install`, `uninstall`, `update` | Says what would happen and changes nothing |
 | `--check` | `update` | Only looks for newer versions |
 | `--close` | `uninstall`, `update`, `rollback`, `self uninstall` | Asks a running app to close first; without it, an open app is left alone |
-| `--purge` | `uninstall`, `self uninstall` | Also sends the app's data to the Recycle Bin |
+| `--purge` | `uninstall`, `self uninstall --all` | Also sends the data of the apps being removed to the Recycle Bin |
 | `--all` | `self uninstall` | Removes the installed apps too; without it, the command refuses while any remain |
 | `--fix` | `doctor` | Rebuilds what is missing |
 | `--yes` | `install` | Accepts a repository that is not in the catalog |

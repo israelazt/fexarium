@@ -39,7 +39,7 @@ It goes at the root of the repository, and inside the zip. This is Spectrifex's:
 | `license` | Not empty |
 | `targets` | Has `windows-x86_64`; any other is ignored |
 | `asset` | Contains `{version}`, ends in `.zip` and is a file name, without folders |
-| `entry`, `commands[].path`, `shortcuts[].target` | A relative path to an `.exe` inside the zip, without `.`, `..`, `:` or a root |
+| `entry`, `commands[].path`, `shortcuts[].target` | A relative path to an `.exe` inside the zip, without `.`, `..`, `:` or a root. No part may be empty, end in a dot or a space, or hold control characters or `\ / : * ? " < > \|`. The same goes for every name in the zip |
 | `min_os_build` | The minimum Windows build; optional |
 | `commands[].name` | 1 to 32 characters: lowercase letters, digits and `-`; no repeats. `fexarium` and `fexarium-shim` are reserved |
 | `shortcuts[].name` | 1 to 64 characters, without `\ / : * ? " < > \|`, not ending in `.` or a space; no repeats |

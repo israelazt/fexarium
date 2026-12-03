@@ -10,7 +10,8 @@ Thanks for wanting to help. Before opening a change:
    tests), whatever touches the system goes behind a port, and the binary only wires.
 
 Documentation, code comments and commit messages are written in English. The text the
-program shows its user is in Spanish and lives in `fexarium-domain/src/texts.rs`.
+program shows its user is in Spanish and lives in `fexarium-domain::texts`
+(`texts.rs` and the `texts/` folder).
 
 ## Design rules
 
