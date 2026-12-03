@@ -99,3 +99,25 @@ pub fn apps_still_installed(apps: &[&str]) -> String {
         apps.join(", ")
     )
 }
+
+pub const SELF_NEEDS_A_WORD: &str = "escribe fexarium self install o fexarium self uninstall";
+
+pub fn unknown_order(order: &str) -> String {
+    format!("orden desconocida: {order} (fexarium help las lista)")
+}
+
+pub fn unknown_option(option: &str) -> String {
+    format!("opción desconocida: {option}")
+}
+
+pub fn unexpected_word(word: &str) -> String {
+    format!("sobra «{word}»")
+}
+
+pub fn needs_an_app(order: &str) -> String {
+    format!("{order} necesita el nombre de una app")
+}
+
+pub fn no_version_here(name: &str) -> String {
+    format!("«{name}»: aquí la app va sin @versión")
+}

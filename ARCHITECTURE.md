@@ -43,7 +43,7 @@ Las flechas solo van hacia abajo. `app` y `platform` no se ven entre sí.
 
 ## Estado
 
-- [x] Esqueleto, guardas, log, puerto de ejemplo (`Clock`) y orden de ejemplo (`status`).
+- [x] Esqueleto, guardas y log.
 - [x] `fexarium-shim`: solo el esqueleto; sale con 1.
 - [x] Contrato de instalación del propio CLI (`fexarium.json`, su guarda, el zip de una versión y su comprobación) y `--version`.
 - [x] Sondas de la red y de los enlaces (`examples/probe_web.rs`, `examples/probe_links.rs`).

@@ -5,10 +5,11 @@
 #![forbid(unsafe_code)]
 
 pub mod command;
+pub mod outcome;
 pub mod services;
-pub mod status;
 #[cfg(test)]
 mod testing;
 
-pub use command::{Command, Output};
-pub use status::StatusService;
+pub use command::{version_line, Command, HELP};
+pub use outcome::Outcome;
+pub use services::{Host, Ports, Services};

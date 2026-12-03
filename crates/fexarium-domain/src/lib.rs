@@ -5,7 +5,6 @@
 #![forbid(unsafe_code)]
 
 pub mod catalog;
-pub mod example;
 pub mod layout;
 pub mod log;
 pub mod manifest;

@@ -2,30 +2,21 @@
 //! application and prints what it returns. The decisions are not here.
 //! See `ARCHITECTURE.md`.
 
-#[cfg(windows)]
-fn main() {
-    use fexarium_app::{Command, StatusService};
-    use fexarium_platform::{install_stderr_log, SystemClock};
+use fexarium_app::{version_line, Command, HELP};
 
-    install_stderr_log();
+fn main() {
+    fexarium_platform::install_stderr_log();
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let command = match Command::parse(&args) {
-        Ok(command) => command,
+    match Command::parse(&args) {
+        Ok(Command::Help) => println!("{HELP}"),
+        Ok(Command::Version) => println!("{}", version_line()),
+        Ok(_) => {
+            fexarium_domain::log_error!("esta orden todavía no está conectada");
+            std::process::exit(1);
+        }
         Err(error) => {
             fexarium_domain::log_error!("{error}");
             std::process::exit(2);
         }
-    };
-    let status = StatusService::new(SystemClock::new());
-    let output = command.run(&status);
-    println!("{}", output.text);
-    std::process::exit(if output.ok { 0 } else { 1 });
-}
-
-/// Fexarium only has its system adapters for Windows so far.
-#[cfg(not(windows))]
-fn main() {
-    fexarium_platform::install_stderr_log();
-    fexarium_domain::log_error!("Fexarium does not have an adapter for this system yet.");
-    std::process::exit(1);
+    }
 }
