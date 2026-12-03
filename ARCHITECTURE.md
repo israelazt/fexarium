@@ -6,11 +6,11 @@ Creada el 2026-12-02 con la arquitectura Fexarium (la de Luminifex/dockview y Pu
 
 | Crate | Es | Contiene | No puede |
 |---|---|---|---|
-| `fexarium-domain` | El **qué** | Datos y reglas puras, los textos, los informes (`to_text`, `to_json`), los **puertos** (traits) y el log | Windows, disco, red, hilos, reloj |
+| `fexarium-domain` | El **qué** | Datos y reglas puras, el plan de cambios, los textos, los **puertos** (traits) y el log | Windows, disco, red, hilos, reloj |
 | `fexarium-platform` | El **cómo** en Windows | Adaptadores que implementan los puertos. Lo que decodifica bytes del sistema es código portable con tests | Conocer la app |
-| `fexarium-app` | El **cuándo** | Los servicios y las órdenes (`Command`), solo contra puertos; se prueban con dobles | Windows, la plataforma |
+| `fexarium-app` | El **cuándo** | Las órdenes (`Command`), sus servicios y lo que devuelven (`to_text`, `to_json`), solo contra puertos; se prueban con dobles | Windows, la plataforma |
 | `fexarium` (binario) | La **raíz de composición** | Crea los adaptadores reales, se los da a `app`, imprime o dibuja | Lógica |
-| `fexarium-shim` (binario) | La **orden** de cada app instalada | Arrancará el programa de la app; usa `domain` y `platform` | Lógica, los servicios de `app` |
+| `fexarium-shim` (binario) | La **orden** de cada app instalada | Arranca el programa de la app; usa `domain` y `platform` | Lógica, los servicios de `app` |
 
 ```
               fexarium (binario)
@@ -50,4 +50,5 @@ Las flechas solo van hacia abajo. `app` y `platform` no se ven entre sí.
 - [x] Reglas puras en `domain`: versiones, nombres, manifiesto, catálogo, releases, rutas, estado, `PATH`, *shim* y el plan de cambios.
 - [x] Órdenes en `app` contra los puertos, probadas con falsos: instalar (con diario que deshace), actualizar, volver atrás, desinstalar, `self`, `list`, `search`, `info` y `doctor`.
 - [x] Adaptadores de Windows en `platform` (red, archivos y zip, enlaces, `PATH`, programas, rutas y *sandbox*, log) y la conexión en el programa.
-- [ ] Pruebas de punta a punta, `install.ps1` y la primera versión publicada.
+- [x] `install.ps1` y las pruebas de punta a punta en el *sandbox* (`tools/e2e.ps1`, `tools/e2e_self.ps1`).
+- [ ] La primera versión publicada, la prueba en el PC real y las medidas.
