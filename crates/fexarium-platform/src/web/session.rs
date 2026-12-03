@@ -58,10 +58,15 @@ pub fn open_session() -> Result<Handle, String> {
         )
     };
     let session = Handle::new(raw)?;
-    session.set_option(
-        WINHTTP_OPTION_SECURE_PROTOCOLS,
-        WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2 | WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3,
-    )?;
+    let both = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2 | WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3;
+    if let Err(error) = session.set_option(WINHTTP_OPTION_SECURE_PROTOCOLS, both) {
+        // A Windows that does not know TLS 1.3 refuses the pair.
+        fexarium_domain::log_warn!("TLS 1.3 is not available: {error}");
+        session.set_option(
+            WINHTTP_OPTION_SECURE_PROTOCOLS,
+            WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2,
+        )?;
+    }
     // SAFETY: the session is open; the four values are milliseconds.
     unsafe { WinHttpSetTimeouts(session.0, CONNECT_MS, CONNECT_MS, SILENCE_MS, SILENCE_MS) }
         .map_err(|e| failed(&e))?;

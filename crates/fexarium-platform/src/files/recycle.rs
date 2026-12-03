@@ -4,8 +4,8 @@ use std::path::Path;
 
 use windows::core::PCWSTR;
 use windows::Win32::UI::Shell::{
-    SHFileOperationW, FOF_ALLOWUNDO, FOF_NOCONFIRMATION, FOF_NOERRORUI, FOF_SILENT, FO_DELETE,
-    SHFILEOPSTRUCTW,
+    SHFileOperationW, FOF_ALLOWUNDO, FOF_NOCONFIRMATION, FOF_NOERRORUI, FOF_SILENT,
+    FOF_WANTNUKEWARNING, FO_DELETE, SHFILEOPSTRUCTW,
 };
 
 use fexarium_domain::texts;
@@ -20,7 +20,10 @@ pub fn recycle(path: &Path) -> Result<(), String> {
     // A list of paths: each ends in a zero and the list in another.
     let mut from = wide(path);
     from.push(0);
-    let flags = FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI;
+    // When the bin cannot take it (too large, or turned off) Windows would delete it for
+    // good without a word: `FOF_WANTNUKEWARNING` makes it ask first.
+    let flags =
+        FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI | FOF_WANTNUKEWARNING;
     let mut operation = SHFILEOPSTRUCTW {
         wFunc: FO_DELETE,
         pFrom: PCWSTR(from.as_ptr()),

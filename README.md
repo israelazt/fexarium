@@ -100,7 +100,7 @@ Fexarium refuses to change anything when run as administrator. It talks only to 
 fexarium self uninstall --all
 ```
 
-This removes the apps, their commands and shortcuts, fexarium's entry in your `Path` (only its own) and the program folders. App data stays; add `--purge` to send it to the Recycle Bin. A running program cannot delete itself, so it is moved to a folder in `%TEMP%` that the command names.
+This removes the apps, their commands and shortcuts, fexarium's entry in your `Path` (only its own) and the program folders. App data stays; add `--purge` to send it to the Recycle Bin (if Windows cannot put it there, it asks before deleting it for good). A running program cannot delete itself, so it is moved to a folder in `%TEMP%` that the command names.
 
 ## Build from source
 
