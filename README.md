@@ -4,6 +4,8 @@ Instala, actualiza, devuelve a la versión anterior y quita las apps de la famil
 
 ## Instalar
 
+> Todavía no hay ninguna versión publicada: la línea de abajo funcionará con la primera Release. Mientras tanto, compílalo (ver «Compilar»).
+
 En PowerShell:
 
 ```powershell
