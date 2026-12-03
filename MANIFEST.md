@@ -34,6 +34,7 @@ It goes at the root of the repository, and inside the zip. This is Spectrifex's:
 | `schema` | `1`. A higher one asks for a newer `fexarium` |
 | `id` | 2 to 32 characters: lowercase letters, digits and `-`, starting with a letter. Not `apps`, `bin` or `cli` |
 | `name`, `description` | Not empty, up to 64 and 200 characters, no control characters |
+| `descriptions` | Optional: the description in other languages, by code (`es`, `en`), each with the rules of `description`. The program shows the one of its language, or `description` |
 | `version` | `x.y.z`: three numbers, no `-beta` or `+build` |
 | `repository` | `owner/repo`; each part up to 100 letters, digits, `.`, `_` and `-`, without `..` |
 | `license` | Not empty |
@@ -66,6 +67,6 @@ Unknown fields are ignored.
 With a catalog entry, `fexarium install <id>` is enough; without one it takes `owner/repo --yes`. A repository outside the catalog cannot use an `id` that the catalog already has, and an update never changes the `id` or the `repository` of an installed app.
 
 1. Publish a release that meets all of the above and try it: `fexarium install owner/repo --yes`.
-2. Open a pull request that adds to `catalog.json` your `id` (the same as in `fexarium.json`), your `repository` and a `description`.
+2. Open a pull request that adds to `catalog.json` your `id` (the same as in `fexarium.json`), your `repository`, a `description` and, optionally, `descriptions`.
 
 A new app takes up to an hour to show up on machines that already have the catalog cached.

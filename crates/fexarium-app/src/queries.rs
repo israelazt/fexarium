@@ -1,8 +1,10 @@
 //! `list`, `search` and `info`: the orders that only look.
 
+use fexarium_domain::description::description_in;
 use fexarium_domain::manifest::Manifest;
 use fexarium_domain::state::InstalledApp;
 use fexarium_domain::target::Target;
+use fexarium_domain::texts;
 
 use crate::outcome::{AppRow, CatalogRow, InfoView, Outcome};
 use crate::services::Services;
@@ -23,7 +25,12 @@ impl Services {
             .map(|entry| CatalogRow {
                 id: entry.id.clone(),
                 repository: entry.repository.clone(),
-                description: entry.description.clone(),
+                description: description_in(
+                    &entry.description,
+                    &entry.descriptions,
+                    texts::language(),
+                )
+                .to_string(),
                 installed: state.find(&entry.id).map(|a| a.version.to_string()),
             })
             .collect();
@@ -64,7 +71,12 @@ fn info_view(manifest: &Manifest, installed: bool) -> InfoView {
     InfoView {
         id: manifest.id.clone(),
         name: manifest.name.clone(),
-        description: manifest.description.clone(),
+        description: description_in(
+            &manifest.description,
+            &manifest.descriptions,
+            texts::language(),
+        )
+        .to_string(),
         repository: manifest.repository.clone(),
         version: manifest.version.to_string(),
         installed,

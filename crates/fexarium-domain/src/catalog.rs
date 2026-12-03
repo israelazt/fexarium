@@ -2,6 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::description::Descriptions;
 use crate::names;
 use crate::texts;
 
@@ -19,6 +20,9 @@ pub struct CatalogEntry {
     pub id: String,
     pub repository: String,
     pub description: String,
+    /// The description in other languages; optional.
+    #[serde(default, skip_serializing_if = "Descriptions::is_empty")]
+    pub descriptions: Descriptions,
 }
 
 impl Catalog {
@@ -59,13 +63,16 @@ impl Catalog {
             .find(|a| a.repository.eq_ignore_ascii_case(repository))
     }
 
-    /// The apps whose id or description contain `text`, ignoring case and accents.
+    /// The apps whose id or a description contain `text`, ignoring case and accents.
     pub fn search(&self, text: &str) -> Vec<&CatalogEntry> {
         let wanted = normalize(text);
         self.apps
             .iter()
             .filter(|a| {
-                normalize(&a.id).contains(&wanted) || normalize(&a.description).contains(&wanted)
+                [&a.id, &a.description]
+                    .into_iter()
+                    .chain(a.descriptions.values())
+                    .any(|text| normalize(text).contains(&wanted))
             })
             .collect()
     }
@@ -100,6 +107,7 @@ mod tests {
             let found = catalog.search(text);
             assert_eq!(found[0].id, "spectrifex", "{text}");
         }
+        assert_eq!(catalog.search("video player")[0].id, "spectrifex");
         assert!(catalog.search("nada de esto").is_empty());
         assert_eq!(catalog.search("").len(), catalog.apps.len());
     }

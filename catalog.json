@@ -4,12 +4,14 @@
     {
       "id": "spectrifex",
       "repository": "israelazt/spectrifex",
-      "description": "El reproductor de vídeo de la familia Fexarium"
+      "description": "El reproductor de video de la familia Fexarium",
+      "descriptions": { "en": "The video player of the Fexarium family" }
     },
     {
       "id": "fexarium",
       "repository": "israelazt/fexarium",
-      "description": "Instala y actualiza las apps de la familia Fexarium"
+      "description": "Instala y actualiza las apps de la familia Fexarium",
+      "descriptions": { "en": "Installs and updates the apps of the Fexarium family" }
     }
   ]
 }

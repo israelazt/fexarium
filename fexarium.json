@@ -3,6 +3,7 @@
   "id": "fexarium",
   "name": "Fexarium",
   "description": "Instala y actualiza las apps de la familia Fexarium",
+  "descriptions": { "en": "Installs and updates the apps of the Fexarium family" },
   "version": "0.0.1",
   "repository": "israelazt/fexarium",
   "license": "MIT",

@@ -3,6 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::description::Descriptions;
 use crate::names;
 use crate::texts;
 use crate::version::Version;
@@ -25,6 +26,9 @@ pub struct Manifest {
     pub id: String,
     pub name: String,
     pub description: String,
+    /// The description in other languages; optional.
+    #[serde(default, skip_serializing_if = "Descriptions::is_empty")]
+    pub descriptions: Descriptions,
     pub version: Version,
     /// `owner/repo` on GitHub.
     pub repository: String,
@@ -120,6 +124,9 @@ impl Manifest {
             "description",
             &self.description,
         )?;
+        for other in self.descriptions.values() {
+            require(is_text(other, DESCRIPTION_MAX), "descriptions", other)?;
+        }
         require(
             names::is_valid_repository(&self.repository),
             "repository",
