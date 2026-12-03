@@ -60,8 +60,7 @@ impl Applier<'_> {
         if files.exists(&to) {
             // Only what an earlier order could not remove may be removed now.
             let relative = relative_version(id, version);
-            let pending = |p: &String| relative.starts_with(p.as_str());
-            if !self.before.pending_removal.iter().any(pending) {
+            if !self.before.waits_removal(&relative) {
                 return Err(texts::folder_not_registered(&relative));
             }
             files.remove(&to)?;

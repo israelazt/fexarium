@@ -180,13 +180,23 @@ impl State {
     /// Takes back any pending removal of `relative` or of a folder that holds it: it is
     /// about to be used again.
     pub fn keep(&mut self, relative: &str) {
-        self.pending_removal.retain(|pending| {
-            let holds = relative
-                .strip_prefix(pending.as_str())
-                .is_some_and(|rest| rest.is_empty() || rest.starts_with('\\'));
-            !holds
-        });
+        self.pending_removal
+            .retain(|pending| !holds(pending, relative));
     }
+
+    /// Whether `relative`, or a folder that holds it, is still to be removed.
+    pub fn waits_removal(&self, relative: &str) -> bool {
+        self.pending_removal
+            .iter()
+            .any(|pending| holds(pending, relative))
+    }
+}
+
+/// Whether `relative` is the folder `outer` or something inside it.
+fn holds(outer: &str, relative: &str) -> bool {
+    relative
+        .strip_prefix(outer)
+        .is_some_and(|rest| rest.is_empty() || rest.starts_with('\\'))
 }
 
 #[cfg(test)]
@@ -318,5 +328,16 @@ mod tests {
         }
         state.keep(r"apps\a\1.0.0");
         assert_eq!(state.pending_removal, [r"apps\ab", r"apps\b\1.0.0"]);
+    }
+
+    #[test]
+    fn a_folder_waits_removal_only_by_itself_or_by_one_that_holds_it() {
+        let mut state = State::default();
+        state.remove_later(r"apps\ap".into());
+        state.remove_later(r"apps\b\1.0.1".into());
+        assert!(state.waits_removal(r"apps\ap\1.0.0"));
+        assert!(state.waits_removal(r"apps\b\1.0.1"));
+        assert!(!state.waits_removal(r"apps\app\1.0.0"));
+        assert!(!state.waits_removal(r"apps\b\1.0.10"));
     }
 }
