@@ -22,6 +22,7 @@ fn the_web_records_requests_and_downloads_into_the_pretend_disk() {
     let got = ports.web.download("u", &dest, &mut |_, _| {}).unwrap();
     assert_eq!((got.bytes, ports.files.exists(&dest)), (3, true));
     assert_eq!(rig.world.borrow().requests.len(), 4);
+    assert_eq!(fake_sha_hex(b"abc").len(), 64);
 }
 
 #[test]

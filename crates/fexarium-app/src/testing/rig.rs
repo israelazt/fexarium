@@ -3,8 +3,10 @@
 use std::path::PathBuf;
 
 use fexarium_domain::layout::{Layout, Places};
+use fexarium_domain::release::urls;
 use fexarium_domain::user_path::PathValue;
 
+use super::publish::catalog_page;
 use super::*;
 use crate::services::{Host, Ports, Services};
 
@@ -45,6 +47,7 @@ impl Rig {
                 text: format!("a;{}", layout.path_entry_text()),
             });
             w.os_build = 26200;
+            w.pages.insert(urls::catalog(), catalog_page());
             w.now_unix = 1_000_000;
         }
         let ports = Ports {

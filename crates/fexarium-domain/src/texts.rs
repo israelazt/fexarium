@@ -121,3 +121,39 @@ pub fn needs_an_app(order: &str) -> String {
 pub fn no_version_here(name: &str) -> String {
     format!("«{name}»: aquí la app va sin @versión")
 }
+
+pub fn old_catalog(why: &str) -> String {
+    format!("no pude leer el catálogo publicado ({why}); uso el que tengo")
+}
+
+pub fn not_published(url: &str) -> String {
+    format!("no está publicado: {url}")
+}
+
+pub fn not_in_catalog(id: &str) -> String {
+    format!("no hay ninguna app «{id}» en el catálogo (una nueva tarda hasta 1 h en aparecer); también puedes escribir owner/repo")
+}
+
+pub fn bad_tag(repository: &str, tag: &str) -> String {
+    format!("{repository}: la etiqueta «{tag}» no es v y una versión x.y.z")
+}
+
+pub fn no_manifest(repository: &str, tag: &str) -> String {
+    format!("{repository} no publica fexarium.json en {tag}: no sé instalarlo")
+}
+
+pub fn no_releases(repository: &str) -> String {
+    format!("{repository} no tiene versiones publicadas")
+}
+
+pub fn no_repository(repository: &str) -> String {
+    format!("no existe el repositorio {repository}")
+}
+
+pub fn web_answered(repository: &str, code: u16) -> String {
+    format!("{repository}: GitHub respondió {code}")
+}
+
+pub fn manifest_disagrees(field: &str, value: &str) -> String {
+    format!("el fexarium.json publicado no es de esta versión: {field} dice «{value}»")
+}

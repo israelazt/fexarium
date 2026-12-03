@@ -3,6 +3,7 @@
 //! to fail at the n-th one.
 
 mod disk;
+mod publish;
 mod rig;
 mod system;
 #[cfg(test)]
@@ -11,7 +12,8 @@ mod web;
 mod world;
 
 pub use disk::{FakeFiles, FakeLinks};
+pub use publish::Fixture;
 pub use rig::Rig;
 pub use system::{FakeClock, FakeMachine, FakeNotices, FakePrograms, FakeUserPath};
-pub use web::FakeWeb;
+pub use web::{fake_sha_hex, FakeWeb};
 pub use world::Shared;

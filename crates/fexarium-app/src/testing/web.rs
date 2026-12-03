@@ -17,6 +17,14 @@ fn fake_digest(bytes: &[u8]) -> [u8; 32] {
     digest
 }
 
+/// The digest the fake download reports, written as a `.sha256` file does.
+pub fn fake_sha_hex(bytes: &[u8]) -> String {
+    fake_digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+
 pub struct FakeWeb(pub Shared);
 
 impl FakeWeb {

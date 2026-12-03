@@ -6,6 +6,7 @@
 
 pub mod command;
 pub mod outcome;
+pub mod resolve;
 pub mod services;
 #[cfg(test)]
 mod testing;
