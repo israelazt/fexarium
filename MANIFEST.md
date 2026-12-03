@@ -43,7 +43,7 @@ It goes at the root of the repository, and inside the zip. This is Spectrifex's:
 | `min_os_build` | The minimum Windows build; optional |
 | `commands[].name` | 1 to 32 characters: lowercase letters, digits and `-`; no repeats. `fexarium` and `fexarium-shim` are reserved |
 | `shortcuts[].name` | 1 to 64 characters, without `\ / : * ? " < > \|`, not ending in `.` or a space; no repeats |
-| `data_dirs[]` | Each one exactly `%LOCALAPPDATA%\Fexarium\<Name>`: the only thing `--purge` sends to the Recycle Bin |
+| `data_dirs[]` | Each one exactly `%LOCALAPPDATA%\Fexarium\<Name>`: the only thing `--purge` sends to the Recycle Bin. A folder that another installed app also names is kept |
 | `check` | `args`, a list (it may be empty); `expect_prefix`, not empty |
 
 Unknown fields are ignored.
@@ -63,7 +63,7 @@ Unknown fields are ignored.
 
 ## Getting into the catalog
 
-With a catalog entry, `fexarium install <id>` is enough; without one it takes `owner/repo --yes`.
+With a catalog entry, `fexarium install <id>` is enough; without one it takes `owner/repo --yes`. A repository outside the catalog cannot use an `id` that the catalog already has, and an update never changes the `id` or the `repository` of an installed app.
 
 1. Publish a release that meets all of the above and try it: `fexarium install owner/repo --yes`.
 2. Open a pull request that adds to `catalog.json` your `id` (the same as in `fexarium.json`), your `repository` and a `description`.

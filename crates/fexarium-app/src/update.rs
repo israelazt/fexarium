@@ -79,7 +79,12 @@ impl Services {
 
     fn latest_of(&self, app: &InstalledApp) -> Result<Resolved, String> {
         let catalog_id = app.from_catalog.then_some(app.id.as_str());
-        self.resolve_at(&app.repository, catalog_id, None)
+        let latest = self.resolve_at(&app.repository, catalog_id, None)?;
+        // Outside the catalog nothing else says which app the release is of.
+        if latest.manifest.id != app.id {
+            return Err(texts::manifest_disagrees("id", &latest.manifest.id));
+        }
+        Ok(latest)
     }
 
     fn update_one(&self, id: &str, close: bool, dry_run: bool) -> Result<Updated, String> {

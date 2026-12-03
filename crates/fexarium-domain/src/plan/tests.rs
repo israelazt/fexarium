@@ -444,3 +444,11 @@ fn a_new_shim_program_reaches_every_command_once() {
         Some(plan.changes.len() - 1)
     );
 }
+
+#[test]
+fn an_update_from_another_repository_is_refused() {
+    let state = state_with(&["1.0.0"]);
+    let mut stranger = app("2.0.0");
+    stranger.repository = "x/app".into();
+    assert!(why(update_to(&state, &stranger)).contains("x/app"));
+}

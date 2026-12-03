@@ -193,6 +193,13 @@ pub fn plan_install(state: &State, request: &InstallRequest) -> Result<Plan, Ref
 pub fn plan_update(state: &State, request: &UpdateRequest) -> Result<Plan, Refusal> {
     let manifest = request.manifest;
     let app = installed(state, &manifest.id)?;
+    if !manifest.repository.eq_ignore_ascii_case(&app.repository) {
+        return refuse(texts::comes_from_elsewhere(
+            &app.id,
+            &app.repository,
+            &manifest.repository,
+        ));
+    }
     if manifest.version <= app.version {
         return refuse(texts::not_newer(&app.id, &app.version.to_string()));
     }
@@ -271,6 +278,25 @@ fn data_names(manifest: &Manifest) -> Result<Vec<String>, Refusal> {
         .collect()
 }
 
+/// The data folders of an app that another installed app names too: `--purge` keeps them.
+pub fn shared_data(state: &State, id: &str) -> Vec<String> {
+    let Some(app) = state.find(id) else {
+        return Vec::new();
+    };
+    let others = || state.apps.iter().filter(|a| a.id != id);
+    let used = |dir: &str| {
+        others()
+            .flat_map(|a| &a.manifest.data_dirs)
+            .any(|other| other.eq_ignore_ascii_case(dir))
+    };
+    app.manifest
+        .data_dirs
+        .iter()
+        .filter(|dir| used(dir))
+        .filter_map(|dir| names::data_dir_name(dir).map(str::to_string))
+        .collect()
+}
+
 /// What goes before the state is saved: everything that leads to the app.
 fn unlink(app: &InstalledApp) -> Vec<Change> {
     let shortcuts = app
@@ -295,7 +321,10 @@ pub fn plan_uninstall(state: &State, id: &str, purge: bool) -> Result<Plan, Refu
     }
     let app = installed(state, id)?;
     let data = if purge {
-        data_names(&app.manifest)?
+        let kept = shared_data(state, id);
+        let mut names = data_names(&app.manifest)?;
+        names.retain(|name| !kept.contains(name));
+        names
     } else {
         Vec::new()
     };

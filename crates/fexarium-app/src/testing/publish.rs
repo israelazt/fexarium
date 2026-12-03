@@ -17,6 +17,8 @@ pub struct Fixture {
     pub shortcuts: Vec<String>,
     /// The subsystem of its programs: 2 window, 3 console.
     pub subsystem: u16,
+    /// The name of its data folder; `<id>-data` when `None`.
+    pub data: Option<String>,
 }
 
 /// The smallest bytes that read as a program.
@@ -39,6 +41,7 @@ impl Fixture {
             commands: vec![id.into()],
             shortcuts: vec![id.to_uppercase()],
             subsystem: 2,
+            data: None,
         }
     }
 
@@ -61,10 +64,15 @@ impl Fixture {
                 "asset": format!("{}-{{version}}.zip", self.id),
                 "entry": entry, "min_os_build": 19041 } },
             "commands": commands, "shortcuts": shortcuts,
-            "data_dirs": [format!(r"%LOCALAPPDATA%\Fexarium\{}-data", self.id)],
+            "data_dirs": [format!(r"%LOCALAPPDATA%\Fexarium\{}", self.data_folder())],
             "check": { "args": ["--version"], "expect_prefix": format!("{} ", self.id) }
         })
         .to_string()
+    }
+
+    fn data_folder(&self) -> String {
+        let own = || format!("{}-data", self.id);
+        self.data.clone().unwrap_or_else(own)
     }
 
     /// What the zip of this release holds.

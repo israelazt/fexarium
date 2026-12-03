@@ -1,5 +1,6 @@
 //! `install`.
 
+use fexarium_domain::manifest::OWN_ID;
 use fexarium_domain::plan::{plan_install, InstallRequest, Plan};
 use fexarium_domain::target::Target;
 use fexarium_domain::texts;
@@ -20,6 +21,9 @@ impl Services {
         // A dry run changes nothing, so it needs no lock.
         let _lock = if dry_run { None } else { Some(self.begin()?) };
         let resolved = self.resolve_at(&repository, id.as_deref(), target.version)?;
+        if id.is_none() {
+            self.refuse_a_family_name(&resolved)?;
+        }
         let plan = self.install_plan(&resolved)?;
         if dry_run {
             return Ok(Outcome::Planned(plan));
@@ -30,6 +34,17 @@ impl Services {
         Ok(Outcome::Done {
             lines: installed_lines(&resolved),
         })
+    }
+
+    /// A repository outside the catalog may not pass for one of the family: its id
+    /// would take the folder, and later the name, of the real one.
+    fn refuse_a_family_name(&self, resolved: &Resolved) -> Result<(), String> {
+        let id = &resolved.manifest.id;
+        if id != OWN_ID && self.catalog()?.find(id).is_none() {
+            return Ok(());
+        }
+        let repository = &resolved.release.repository;
+        Err(texts::name_of_the_family(repository, id))
     }
 
     fn install_plan(&self, resolved: &Resolved) -> Result<Plan, String> {

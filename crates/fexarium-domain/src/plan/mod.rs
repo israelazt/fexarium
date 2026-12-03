@@ -10,8 +10,8 @@ use crate::state::State;
 use crate::version::Version;
 
 pub use apps::{
-    plan_install, plan_rollback, plan_uninstall, plan_update, Existing, InstallRequest,
-    RollbackRequest, UpdateRequest,
+    plan_install, plan_rollback, plan_uninstall, plan_update, shared_data, Existing,
+    InstallRequest, RollbackRequest, UpdateRequest,
 };
 pub use own::{plan_self_install, plan_self_uninstall, SelfInstallRequest};
 

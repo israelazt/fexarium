@@ -1,6 +1,7 @@
 //! `uninstall`.
 
-use fexarium_domain::plan::plan_uninstall;
+use fexarium_domain::plan::{plan_uninstall, shared_data};
+use fexarium_domain::state::State;
 use fexarium_domain::texts;
 
 use crate::apply::Applier;
@@ -17,7 +18,9 @@ impl Services {
     ) -> Result<Outcome, String> {
         let id = self.installed_id(name)?;
         if dry_run {
-            let plan = plan_uninstall(&self.state()?, &id, purge)?;
+            let state = self.state()?;
+            let plan = plan_uninstall(&state, &id, purge)?;
+            self.say_what_is_kept(&state, &id, purge);
             return Ok(Outcome::Planned(plan));
         }
         let _lock = self.begin()?;
@@ -29,9 +32,20 @@ impl Services {
         let state = self.state()?;
         let plan = plan_uninstall(&state, id, purge)?;
         self.ensure_closed(id, close)?;
+        self.say_what_is_kept(&state, id, purge);
         Applier::new(self, state).apply(&plan)?;
         self.tidy_shortcuts();
         Ok(texts::uninstalled(id))
+    }
+
+    fn say_what_is_kept(&self, state: &State, id: &str, purge: bool) {
+        if !purge {
+            return;
+        }
+        for name in shared_data(state, id) {
+            let folder = self.layout.data_dir(&name);
+            self.warn(&texts::data_kept(&folder.to_string_lossy()));
+        }
     }
 }
 

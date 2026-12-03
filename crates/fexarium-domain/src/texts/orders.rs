@@ -51,6 +51,15 @@ phrases! {
     previous_is_damaged(id: &str, version: &str) =>
         "la carpeta de {id} {version} no tiene su fexarium.json correcto: no se puede volver atrás",
         "the folder of {id} {version} lacks its right fexarium.json: cannot roll back";
+    comes_from_elsewhere(id: &str, installed: &str, found: &str) =>
+        "{id} se instaló desde {installed}: no la cambio por la de {found}",
+        "{id} was installed from {installed}: I will not replace it with the one of {found}";
+    name_of_the_family(repository: &str, id: &str) =>
+        "{repository} dice ser {id}, un nombre de la familia Fexarium: no lo instalo",
+        "{repository} claims to be {id}, a name of the Fexarium family: I will not install it";
+    data_kept(folder: &str) =>
+        "no borro los datos de {folder}: otra app instalada usa la misma carpeta",
+        "I keep the data of {folder}: another installed app uses the same folder";
     not_the_cli_package(id: &str) =>
         "este paquete es de {id}, no de fexarium",
         "this package is of {id}, not of fexarium";

@@ -7,6 +7,8 @@
 pub mod apply;
 pub mod command;
 pub mod doctor;
+#[cfg(test)]
+mod identity_tests;
 pub mod install;
 pub mod language;
 pub mod open_apps;
