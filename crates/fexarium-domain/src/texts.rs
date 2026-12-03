@@ -32,3 +32,11 @@ pub fn bad_catalog(why: &str) -> String {
 pub fn bad_target(text: &str) -> String {
     format!("«{text}» no es una app: escribe un nombre del catálogo u owner/repo, con @x.y.z si quieres una versión")
 }
+
+pub fn unexpected_redirect(repository: &str, location: &str) -> String {
+    format!("{repository}: GitHub respondió con una dirección inesperada: «{location}»")
+}
+
+pub fn bad_sha256_file(name: &str) -> String {
+    format!("el .sha256 publicado no es una línea válida para {name}")
+}

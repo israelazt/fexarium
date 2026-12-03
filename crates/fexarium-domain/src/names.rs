@@ -54,6 +54,12 @@ pub fn safe_relative_path(path: &str) -> Option<Vec<String>> {
         .collect()
 }
 
+/// Whether a name inside a zip can be written below the folder it is extracted to.
+/// Folders end in `/`.
+pub fn zip_entry_is_safe(name: &str) -> bool {
+    safe_relative_path(name.strip_suffix('/').unwrap_or(name)).is_some()
+}
+
 /// A safe relative path that ends in a program.
 pub fn program_path(path: &str) -> Option<Vec<String>> {
     let parts = safe_relative_path(path)?;
@@ -167,6 +173,26 @@ mod tests {
             safe_relative_path("tools/x y\\z.exe").unwrap(),
             ["tools", "x y", "z.exe"]
         );
+    }
+
+    #[test]
+    fn zip_slip_names_are_refused() {
+        for bad in [
+            "../x",
+            "a/../../x",
+            "/x",
+            "C:/x",
+            "a\\..\\x",
+            "a\0",
+            "",
+            "/",
+            "a//",
+        ] {
+            assert!(!zip_entry_is_safe(bad), "{bad:?}");
+        }
+        for good in ["x.exe", "a/b.txt", "a/", "a/b/"] {
+            assert!(zip_entry_is_safe(good), "{good}");
+        }
     }
 
     #[test]
