@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "id": "spectrifex",
+      "repository": "israelazt/spectrifex",
+      "description": "El reproductor de vídeo de la familia Fexarium"
+    },
+    {
+      "id": "fexarium",
+      "repository": "israelazt/fexarium",
+      "description": "Instala y actualiza las apps de la familia Fexarium"
+    }
+  ]
+}

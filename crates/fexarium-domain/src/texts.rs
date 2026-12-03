@@ -24,3 +24,11 @@ pub fn bad_field(field: &str, value: &str) -> String {
 pub fn data_dir_outside(dir: &str) -> String {
     format!(r"data_dirs fuera de %LOCALAPPDATA%\Fexarium: «{dir}»")
 }
+
+pub fn bad_catalog(why: &str) -> String {
+    format!("el catálogo no se entiende: {why}")
+}
+
+pub fn bad_target(text: &str) -> String {
+    format!("«{text}» no es una app: escribe un nombre del catálogo u owner/repo, con @x.y.z si quieres una versión")
+}
