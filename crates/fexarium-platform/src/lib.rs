@@ -5,6 +5,14 @@
 
 mod clock;
 mod log_console;
+#[cfg(windows)]
+mod sha256;
+#[cfg(windows)]
+mod web;
+#[cfg(windows)]
+mod wide;
 
 pub use clock::SystemClock;
 pub use log_console::install_stderr_log;
+#[cfg(windows)]
+pub use web::WinHttpWeb;

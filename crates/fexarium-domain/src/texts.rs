@@ -293,3 +293,35 @@ pub fn left_over(path: &str) -> String {
 pub fn not_registered(path: &str) -> String {
     format!("{path} no está registrada")
 }
+
+pub fn bad_address(url: &str) -> String {
+    format!("dirección no admitida: {url}")
+}
+
+pub fn offline(code: u32) -> String {
+    format!("sin conexión a internet (WinHTTP {code})")
+}
+
+pub fn network_failed(code: u32) -> String {
+    format!("fallo de red (WinHTTP {code})")
+}
+
+pub fn server_answered(code: u16) -> String {
+    format!("GitHub respondió {code}")
+}
+
+pub fn download_cut() -> String {
+    "la descarga se cortó antes de terminar".to_string()
+}
+
+pub fn answer_too_large(url: &str) -> String {
+    format!("la respuesta de {url} es demasiado grande")
+}
+
+pub fn answer_not_text(url: &str) -> String {
+    format!("la respuesta de {url} no es texto")
+}
+
+pub fn not_written(path: &str, why: &str) -> String {
+    format!("no pude escribir {path}: {why}")
+}
