@@ -28,9 +28,13 @@ New-ItemProperty -Path $branch -Name Path -Value 'a;b' -PropertyType ExpandStrin
 $pathBefore = Get-SandboxPath
 try {
     New-Item -ItemType Directory -Force $box | Out-Null
+    # Spanish for the program whatever the machine; install.ps1 follows Windows.
+    New-Item -ItemType Directory -Force (Join-Path $root 'cli') | Out-Null
+    Set-Content (Join-Path $root 'cli\settings.json') '{"schema":1,"language":"es"}' -Encoding ascii
+    $opens = if ((Get-Culture).Name -like 'es*') { 'Abre una terminal nueva y escribe' } else { 'Open a new terminal and type' }
     $installer = Join-Path $repo 'install.ps1'
     $arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$installer`" -Zip `"$zip`" -Sandbox `"$inside`""
-    $null = Invoke-Step 'powershell.exe' $arguments 0 'Abre una terminal nueva'
+    $null = Invoke-Step 'powershell.exe' $arguments 0 $opens
     Assert (Test-Path (Join-Path $root 'apps\fexarium\current')) 'the junction current is there'
     $shim = Join-Path $root 'bin\fexarium.exe'
     Assert (Test-Path $shim) 'the shim is there'

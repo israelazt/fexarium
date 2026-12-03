@@ -50,5 +50,7 @@ Arrows only point down. `app` and `platform` do not see each other.
 - [x] Pure rules in `domain`: versions, names, manifest, catalog, releases, paths, state, `Path`, shim and the change plan.
 - [x] Commands in `app` against the ports, tested with fakes: install (with a journal that undoes), update, rollback, uninstall, `self`, `list`, `search`, `info` and `doctor`.
 - [x] Windows adapters in `platform` (network, files and zip, links, `Path`, programs, paths and sandbox, log) and their wiring in the program.
+- [x] Two languages, Latin American Spanish and English, with `fexarium language` and, without a choice, the one of Windows.
 - [x] `install.ps1` and the end-to-end tests in the sandbox (`tools/e2e.ps1`, `tools/e2e_self.ps1`).
-- [ ] The first published release, the trial on a real PC and the measurements.
+- [x] The first published release.
+- [ ] The trial on a real PC and the final measurements.

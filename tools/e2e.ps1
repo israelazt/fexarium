@@ -24,6 +24,7 @@ Remove-Branch
 $env:FEXARIUM_SANDBOX = $box
 try {
     Write-Host "sandbox: $box"
+    $null = Step 'language es' 0 'Idioma'
     $null = Step 'search spectrifex' 0 'spectrifex'
     $null = Step 'info spectrifex' 0 '0.0.1'
 
@@ -73,6 +74,14 @@ try {
 
     $null = Step 'install israelazt/spectrifex@0.0.1' 0 'instalada'
     $null = Step 'uninstall spectrifex' 0 'desinstalada'
+    $null = Step 'language en' 0 'Language: English'
+    $null = Step 'list' 0 'No apps are installed'
+    $null = Step 'install spectrifex@0.0.1' 0 'installed'
+    Remove-Item (Join-Path $box 'root\apps\spectrifex\0.0.1\spectrifex.exe')
+    $lost = Invoke-Program (Join-Path $box 'root\bin\spectrifex.exe') '--version'
+    Assert ($lost.Code -eq 1 -and $lost.Err.Contains('cannot find')) "the shim fails in English: $($lost.Err.Trim())"
+    $null = Step 'uninstall spectrifex' 0 'uninstalled'
+    $null = Step 'language auto' 0 '('
     Write-Host 'step 9 (open the app and uninstall it with --close): not run, it opens a window'
     Write-Host 'end to end: ok'
 } finally {

@@ -8,10 +8,8 @@ One command to install, update, roll back and remove the Fexarium family of apps
 - **No installers, no administrator.** Everything lives inside your user profile.
 - **Checked before it is switched on.** The download's SHA-256, the contract inside the package and the program's own answer are all verified first. If a step fails, what was done is undone.
 - **Updates you can take back.** The previous version stays on disk; `rollback` switches to it.
+- **Speaks your language.** Latin American Spanish or English.
 - **Leaves no surprises.** One entry in your `Path`, one Start menu folder, one folder of programs, and a command that removes them.
-
-> [!NOTE]
-> The program's own messages and help are currently in Spanish.
 
 ## Install
 
@@ -32,6 +30,18 @@ spectrifex --version            # apps get their own command, and a Start menu s
 fexarium update                 # bring every app, and fexarium itself, up to date
 ```
 
+## Language
+
+Fexarium speaks Latin American Spanish and English. By default it follows the regional setting of Windows: Spanish for any `es-*`, English for the rest. To set it yourself:
+
+```powershell
+fexarium language es      # Latin American Spanish
+fexarium language en      # English
+fexarium language auto    # follow Windows again
+```
+
+The descriptions of the apps come from the apps themselves and are not translated.
+
 ## Commands
 
 | Command | What it does |
@@ -44,6 +54,7 @@ fexarium update                 # bring every app, and fexarium itself, up to da
 | `fexarium rollback <app>` | Goes back to the previous version |
 | `fexarium uninstall <app>` | Removes an app and keeps its data |
 | `fexarium doctor` | Compares what should be installed with what is there |
+| `fexarium language [es\|en\|auto]` | Shows the language of the messages, or sets it |
 | `fexarium self uninstall` | Removes fexarium itself |
 | `fexarium help`, `fexarium --version` | Help and version |
 
@@ -76,7 +87,7 @@ fexarium install owner/repo --yes
 |---|---|
 | `%LOCALAPPDATA%\Fexarium\apps\<app>\<version>\` | The programs. The active version and the previous one are kept; `current` is a link to the active one |
 | `%LOCALAPPDATA%\Fexarium\bin\` | One small launcher per command |
-| `%LOCALAPPDATA%\Fexarium\cli\` | What is installed, the cached catalog, the log and the downloads |
+| `%LOCALAPPDATA%\Fexarium\cli\` | What is installed, your settings, the cached catalog, the log and the downloads |
 | `%LOCALAPPDATA%\Fexarium\<Name>\` | The data each app writes |
 | Start menu › `Fexarium` | The shortcuts |
 | Your user's `Path` variable | A single entry: `%LOCALAPPDATA%\Fexarium\bin` |

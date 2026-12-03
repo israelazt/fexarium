@@ -9,6 +9,9 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $repository = 'israelazt/fexarium'
+# The same rule as the program: Spanish for a Spanish Windows, English for the rest.
+$spanish = (Get-Culture).Name -like 'es*'
+function Say([string]$es, [string]$en) { if ($spanish) { $es } else { $en } }
 [Net.ServicePointManager]::SecurityProtocol =
     [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
@@ -23,7 +26,7 @@ try {
         $location = $response.Headers['Location']
         $response.Close()
         if ($location -notmatch '/releases/tag/v(\d+\.\d+\.\d+)$') {
-            throw "$repository no tiene releases publicadas"
+            throw (Say "$repository no tiene versiones publicadas" "$repository has no published releases")
         }
         $name = "fexarium-$($Matches[1])-windows-x86_64.zip"
         $url = "https://github.com/$repository/releases/download/v$($Matches[1])/$name"
@@ -33,15 +36,17 @@ try {
     }
     $expected = ((Get-Content -LiteralPath "$Zip.sha256" -Raw) -split '\s+')[0]
     if ((Get-FileHash -LiteralPath $Zip -Algorithm SHA256).Hash -ne $expected) {
-        throw 'el sha256 no coincide: no se instala nada'
+        throw (Say 'el sha256 no coincide: no se instala nada' 'the sha256 does not match: nothing is installed')
     }
     $package = Join-Path $work 'package'
     Expand-Archive -LiteralPath $Zip -DestinationPath $package
     if ($Sandbox) { $env:FEXARIUM_SANDBOX = $Sandbox }
     & (Join-Path $package 'fexarium.exe') self install
-    if ($LASTEXITCODE -ne 0) { throw "fexarium self install fallo (codigo $LASTEXITCODE)" }
+    if ($LASTEXITCODE -ne 0) {
+        throw (Say "fexarium self install fallo (codigo $LASTEXITCODE)" "fexarium self install failed (code $LASTEXITCODE)")
+    }
 } finally {
     $env:FEXARIUM_SANDBOX = $before
     Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
 }
-Write-Host 'Abre una terminal nueva y escribe fexarium'
+Write-Host (Say 'Abre una terminal nueva y escribe fexarium' 'Open a new terminal and type fexarium')

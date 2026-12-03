@@ -9,9 +9,9 @@ Thanks for wanting to help. Before opening a change:
 3. Read `ARCHITECTURE.md`: it says where things go. Logic goes in `fexarium-domain` (with
    tests), whatever touches the system goes behind a port, and the binary only wires.
 
-Documentation, code comments and commit messages are written in English. The text the
-program shows its user is in Spanish and lives in `fexarium-domain::texts`
-(`texts.rs` and the `texts/` folder).
+Documentation, code comments and commit messages are written in English. Everything the
+program shows its user lives in `fexarium-domain::texts` (`texts.rs` and the `texts/`
+folder), in Latin American Spanish and in English side by side: a new sentence needs both.
 
 ## Design rules
 
