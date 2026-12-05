@@ -2,6 +2,12 @@
   "schema": 1,
   "apps": [
     {
+      "id": "purifex",
+      "repository": "israelazt/purifex",
+      "description": "Desinstala apps sin dejar restos y enseña qué ocupa tu disco",
+      "descriptions": { "en": "Uninstalls apps without leftovers and shows what fills your disk" }
+    },
+    {
       "id": "spectrifex",
       "repository": "israelazt/spectrifex",
       "description": "El reproductor de video de la familia Fexarium",
